@@ -289,7 +289,7 @@
     "titlePart1": "Politique de ",
     "titleEmphasis": "confidentialité.",
     "metaTitle": "Confidentialité | Hassane AZZI",
-    "metaDescription": "Données traitées sur hassane-azzi.com : mesure d'audience sans cookie avec Vercel Web Analytics, mesure des performances, cookie de langue et vos droits.",
+    "metaDescription": "Données traitées sur hassane-azzi.com : mesure d'audience avec Vercel Web Analytics, mesure des performances, cookie de langue et vos droits.",
     "updated": "Dernière mise à jour : 18 décembre 2026",
     "intro": "Ce site personnel présente le parcours professionnel de Hassane AZZI. Il ne comporte ni compte utilisateur, ni formulaire, ni publicité, et ne vend aucune donnée.",
     "sections": [
@@ -299,13 +299,13 @@
       },
       {
         "title": "Hébergement",
-        "paragraphs": ["Le site est hébergé par Vercel Inc. (États-Unis), qui fournit également les outils de mesure décrits ci-dessous. Vercel peut traiter des données en dehors de l'Union européenne ; sa politique de confidentialité est disponible sur vercel.com/legal/privacy-notice."]
+        "paragraphs": ["Le site est hébergé par Vercel Inc. (États-Unis), qui fournit également les outils de mesure décrits ci-dessous et reçoit les données correspondantes. Selon Vercel, ses principales installations de traitement se trouvent aux États-Unis, et Vercel déclare se conformer au cadre de protection des données UE–États-Unis (EU-U.S. Data Privacy Framework). Sa politique de confidentialité est disponible sur vercel.com/legal/privacy-notice."]
       },
       {
         "title": "Mesure d'audience (Vercel Web Analytics)",
         "paragraphs": [
-          "Finalité : produire des statistiques de fréquentation anonymes et agrégées, pour le seul compte de l'éditeur (nombre de visiteurs, pages consultées, sources de trafic, pays et types d'appareils).",
-          "Fonctionnement : aucun cookie n'est déposé et aucune information n'est stockée sur votre appareil. Selon Vercel, les visiteurs sont distingués par une empreinte calculée à partir de la requête, supprimée automatiquement après 24 heures, et les données enregistrées ne sont associées ni à une personne ni à une adresse IP.",
+          "Finalité : produire des statistiques de fréquentation agrégées à l'usage de l'éditeur (nombre de visiteurs, pages consultées, sources de trafic, pays et types d'appareils).",
+          "Fonctionnement : telle qu'elle est configurée sur ce site, la mesure ne dépose aucun cookie et n'enregistre aucune donnée dans votre navigateur. Selon Vercel, les visiteurs sont distingués par une empreinte calculée à partir de la requête, la session de visite est supprimée automatiquement après 24 heures, et les données enregistrées ne sont associées ni à une personne ni à une adresse IP.",
           "Données enregistrées pour chaque page vue :"
         ],
         "items": [
@@ -314,7 +314,7 @@
           "localisation approximative (pays, région, ville) ;",
           "type d'appareil, système d'exploitation et navigateur, avec leurs versions."
         ],
-        "after": ["Ces statistiques ne servent à aucune publicité, ne sont pas croisées avec d'autres données et ne permettent pas de suivre votre navigation sur d'autres sites."]
+        "after": ["L'éditeur utilise ces statistiques uniquement pour connaître la fréquentation du site ; il ne s'en sert à aucune fin publicitaire et ne les croise pas avec d'autres données."]
       },
       {
         "title": "Mesure des performances (Vercel Speed Insights)",
@@ -322,11 +322,11 @@
       },
       {
         "title": "Cookies",
-        "paragraphs": ["Le site utilise un seul cookie, NEXT_LOCALE, qui mémorise la langue d'affichage (français ou anglais). Il sert uniquement au fonctionnement de l'interface et expire à la fermeture du navigateur. Aucun cookie de mesure d'audience ou de publicité n'est utilisé ; c'est pourquoi le site n'affiche pas de bannière de cookies."]
+        "paragraphs": ["Le site utilise au plus un cookie, NEXT_LOCALE, qui mémorise la langue d'affichage (français ou anglais). Il sert uniquement au fonctionnement de l'interface et expire à la fermeture du navigateur. Le site n'utilise aucun cookie publicitaire ni de mesure d'audience."]
       },
       {
         "title": "Base légale et conservation",
-        "paragraphs": ["Ces traitements reposent sur l'intérêt légitime de l'éditeur à connaître la fréquentation et les performances de son site (article 6.1.f du RGPD). Les statistiques sont conservées pendant la durée prévue par la formule Vercel utilisée, et au plus 25 mois, conformément aux recommandations de la CNIL."]
+        "paragraphs": ["Ces traitements reposent sur l'intérêt légitime de l'éditeur à connaître la fréquentation et les performances de son site (article 6.1.f du RGPD). Vercel garantit la conservation des statistiques de fréquentation pendant une période qui dépend de la formule d'hébergement (de 1 à 24 mois) et indique pouvoir les conserver plus longtemps, sans préciser de durée maximale ; aucune durée de conservation n'est indiquée pour les mesures de performance."]
       },
       {
         "title": "Liens externes et contact",
