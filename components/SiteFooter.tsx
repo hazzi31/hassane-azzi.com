@@ -18,6 +18,7 @@ export default async function SiteFooter({locale}: {locale: string}) {
           LinkedIn
         </a>
         <a href="mailto:azzi.hassane@gmail.com">Email</a>
+        <Link href={`/${locale}/privacy`}>{t('footer.privacy')}</Link>
       </div>
     </footer>
   );

@@ -281,6 +281,61 @@
     "languages": "FR · EN · DE"
   },
   "footer": {
-    "copyright": "© 2026 Hassane AZZI"
+    "copyright": "© 2026 Hassane AZZI",
+    "privacy": "Privacy"
+  },
+  "privacy": {
+    "label": "PRIVACY",
+    "titlePart1": "Privacy ",
+    "titleEmphasis": "policy.",
+    "metaTitle": "Privacy | Hassane AZZI",
+    "metaDescription": "Data processed on hassane-azzi.com: cookieless audience measurement with Vercel Web Analytics, performance measurement, language cookie, and your rights.",
+    "updated": "Last updated: December 18, 2026",
+    "intro": "This personal website presents the professional background of Hassane AZZI. It has no user accounts, no forms, and no advertising, and it does not sell any data.",
+    "sections": [
+      {
+        "title": "Data controller",
+        "paragraphs": ["Hassane AZZI, publisher of www.hassane-azzi.com. Contact: azzi.hassane@gmail.com."]
+      },
+      {
+        "title": "Hosting",
+        "paragraphs": ["The website is hosted by Vercel Inc. (United States), which also provides the measurement tools described below. Vercel may process data outside the European Union; its privacy notice is available at vercel.com/legal/privacy-notice."]
+      },
+      {
+        "title": "Audience measurement (Vercel Web Analytics)",
+        "paragraphs": [
+          "Purpose: to produce anonymous, aggregated traffic statistics solely for the publisher (number of visitors, pages viewed, traffic sources, countries, and device types).",
+          "How it works: no cookies are set and nothing is stored on your device. According to Vercel, visitors are distinguished by a hash computed from the incoming request, which is automatically discarded after 24 hours, and the recorded data is not tied to any individual or IP address.",
+          "Data recorded for each page view:"
+        ],
+        "items": [
+          "date and time of the visit;",
+          "page viewed (URL and filtered query parameters) and referring page;",
+          "approximate location (country, region, city);",
+          "device type, operating system, and browser, with their versions."
+        ],
+        "after": ["These statistics are not used for advertising, are not combined with other data, and cannot be used to track your browsing on other websites."]
+      },
+      {
+        "title": "Performance measurement (Vercel Speed Insights)",
+        "paragraphs": ["Purpose: to measure how fast the website loads (Web Vitals) in order to improve it. According to Vercel, these measurements are anonymous and are not tied to any visitor or IP address. Data recorded: page, performance metrics, network speed, browser, device type and operating system, country."]
+      },
+      {
+        "title": "Cookies",
+        "paragraphs": ["The website uses a single cookie, NEXT_LOCALE, which remembers the display language (French or English). It is used only for the interface to work and expires when you close your browser. No audience-measurement or advertising cookies are used, which is why the website does not display a cookie banner."]
+      },
+      {
+        "title": "Legal basis and retention",
+        "paragraphs": ["This processing is based on the publisher's legitimate interest in understanding the traffic and performance of the website (Article 6(1)(f) GDPR). Statistics are kept for the period provided by the Vercel plan in use, and for no more than 25 months, in line with the recommendations of the CNIL (the French data protection authority)."]
+      },
+      {
+        "title": "External links and contact",
+        "paragraphs": ["Links to LinkedIn, GitHub, and other websites lead to third-party services governed by their own privacy policies. If you send an email, your message is used only to reply to you."]
+      },
+      {
+        "title": "Your rights",
+        "paragraphs": ["You have the right to access, rectify, erase, and restrict the processing of your data, and to object to it. Because the statistics are anonymous, they do not, in principle, allow you to be identified. For any question or request: azzi.hassane@gmail.com. You may also lodge a complaint with the CNIL (www.cnil.fr)."]
+      }
+    ]
   }
 }

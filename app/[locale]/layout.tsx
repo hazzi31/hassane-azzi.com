@@ -2,6 +2,8 @@ import type {Metadata} from 'next';
 import {notFound} from 'next/navigation';
 import {hasLocale} from 'next-intl';
 import {setRequestLocale} from 'next-intl/server';
+import {Analytics} from '@vercel/analytics/next';
+import {SpeedInsights} from '@vercel/speed-insights/next';
 import {routing} from '../../i18n/routing';
 import '../globals.css';
 
@@ -121,7 +123,13 @@ export default async function LocaleLayout({
     // data-scroll-behavior: Next.js turns off the CSS smooth scrolling during
     // route changes, so a new page opens at its top without animation.
     <html lang={locale} data-scroll-behavior="smooth">
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Cookieless audience and performance measurement (see /[locale]/privacy).
+            Both record client-side route changes; nothing is sent in development. */}
+        <Analytics/>
+        <SpeedInsights/>
+      </body>
     </html>
   );
 }

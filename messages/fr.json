@@ -281,6 +281,61 @@
     "languages": "FR · EN · DE"
   },
   "footer": {
-    "copyright": "© 2026 Hassane AZZI"
+    "copyright": "© 2026 Hassane AZZI",
+    "privacy": "Confidentialité"
+  },
+  "privacy": {
+    "label": "CONFIDENTIALITÉ",
+    "titlePart1": "Politique de ",
+    "titleEmphasis": "confidentialité.",
+    "metaTitle": "Confidentialité | Hassane AZZI",
+    "metaDescription": "Données traitées sur hassane-azzi.com : mesure d'audience sans cookie avec Vercel Web Analytics, mesure des performances, cookie de langue et vos droits.",
+    "updated": "Dernière mise à jour : 18 décembre 2026",
+    "intro": "Ce site personnel présente le parcours professionnel de Hassane AZZI. Il ne comporte ni compte utilisateur, ni formulaire, ni publicité, et ne vend aucune donnée.",
+    "sections": [
+      {
+        "title": "Responsable du traitement",
+        "paragraphs": ["Hassane AZZI, éditeur du site www.hassane-azzi.com. Contact : azzi.hassane@gmail.com."]
+      },
+      {
+        "title": "Hébergement",
+        "paragraphs": ["Le site est hébergé par Vercel Inc. (États-Unis), qui fournit également les outils de mesure décrits ci-dessous. Vercel peut traiter des données en dehors de l'Union européenne ; sa politique de confidentialité est disponible sur vercel.com/legal/privacy-notice."]
+      },
+      {
+        "title": "Mesure d'audience (Vercel Web Analytics)",
+        "paragraphs": [
+          "Finalité : produire des statistiques de fréquentation anonymes et agrégées, pour le seul compte de l'éditeur (nombre de visiteurs, pages consultées, sources de trafic, pays et types d'appareils).",
+          "Fonctionnement : aucun cookie n'est déposé et aucune information n'est stockée sur votre appareil. Selon Vercel, les visiteurs sont distingués par une empreinte calculée à partir de la requête, supprimée automatiquement après 24 heures, et les données enregistrées ne sont associées ni à une personne ni à une adresse IP.",
+          "Données enregistrées pour chaque page vue :"
+        ],
+        "items": [
+          "date et heure de la visite ;",
+          "page consultée (adresse et paramètres de requête filtrés) et page de provenance (référent) ;",
+          "localisation approximative (pays, région, ville) ;",
+          "type d'appareil, système d'exploitation et navigateur, avec leurs versions."
+        ],
+        "after": ["Ces statistiques ne servent à aucune publicité, ne sont pas croisées avec d'autres données et ne permettent pas de suivre votre navigation sur d'autres sites."]
+      },
+      {
+        "title": "Mesure des performances (Vercel Speed Insights)",
+        "paragraphs": ["Finalité : mesurer la vitesse d'affichage du site (indicateurs Web Vitals) afin de l'améliorer. Selon Vercel, ces mesures sont anonymes et ne sont liées ni à un visiteur ni à une adresse IP. Données enregistrées : page, indicateurs de performance, vitesse du réseau, navigateur, type et système de l'appareil, pays."]
+      },
+      {
+        "title": "Cookies",
+        "paragraphs": ["Le site utilise un seul cookie, NEXT_LOCALE, qui mémorise la langue d'affichage (français ou anglais). Il sert uniquement au fonctionnement de l'interface et expire à la fermeture du navigateur. Aucun cookie de mesure d'audience ou de publicité n'est utilisé ; c'est pourquoi le site n'affiche pas de bannière de cookies."]
+      },
+      {
+        "title": "Base légale et conservation",
+        "paragraphs": ["Ces traitements reposent sur l'intérêt légitime de l'éditeur à connaître la fréquentation et les performances de son site (article 6.1.f du RGPD). Les statistiques sont conservées pendant la durée prévue par la formule Vercel utilisée, et au plus 25 mois, conformément aux recommandations de la CNIL."]
+      },
+      {
+        "title": "Liens externes et contact",
+        "paragraphs": ["Les liens vers LinkedIn, GitHub ou d'autres sites mènent à des services tiers, soumis à leur propre politique de confidentialité. Si vous écrivez par e-mail, votre message est utilisé uniquement pour vous répondre."]
+      },
+      {
+        "title": "Vos droits",
+        "paragraphs": ["Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation et d'opposition. Les statistiques étant anonymes, elles ne permettent en principe pas de vous identifier. Pour toute question ou demande : azzi.hassane@gmail.com. Vous pouvez également adresser une réclamation à la CNIL (www.cnil.fr)."]
+      }
+    ]
   }
 }
