@@ -178,6 +178,48 @@
       "linksLabel": "Lien vers la formation",
       "linkLabel": "Programme officiel du CNAM"
     },
+    "rcp209": {
+      "kicker": "PROJET ACADÉMIQUE · RCP209",
+      "status": "En cours",
+      "title": "Prédiction du débit entrant d'un lac",
+      "institution": "Conservatoire national des arts et métiers (CNAM)",
+      "module": "RCP209 – Apprentissage statistique : modélisation décisionnelle et apprentissage profond",
+      "programme": "Certificat de spécialisation Intelligence artificielle et calcul scientifique",
+      "domain": "Machine Learning appliqué à la prévision hydrologique",
+      "summary": "Application du Machine Learning à la prévision hydrologique : prédire le débit entrant du lac Saint-Jean (Québec, Canada) à partir de son historique et des variables hydrométéorologiques du bassin versant, les précipitations et la fonte nivale. Le projet combine l'analyse de séries temporelles et la modélisation prédictive, en comparant des modèles de référence, des méthodes d'apprentissage automatique et des réseaux récurrents dans un protocole de validation chronologique. La méthodologie est définie ; les travaux expérimentaux sont à venir.",
+      "tagsLabel": "Compétences mobilisées",
+      "tags": ["Prévision hydrologique", "Séries temporelles", "Modélisation prédictive", "Deep Learning · Réseaux récurrents", "Feature engineering", "Validation chronologique", "Python & Scikit-learn"],
+      "details": {
+        "label": "Voir la description détaillée",
+        "separator": " : ",
+        "contextTitle": "Contexte et problématique",
+        "context": "La prévision des apports d'un lac éclaire la gestion de la ressource en eau : anticipation des crues et des étiages, planification des volumes stockés, arbitrage entre les usages. Sur un bassin versant nordique, le débit entrant dépend fortement des précipitations et de la fonte des neiges, avec une saisonnalité marquée et des effets différés. Le projet traite cette question comme un problème de prévision de série temporelle multivariée.",
+        "objectiveTitle": "Objectif scientifique",
+        "objective": "Construire des modèles prédictifs du débit entrant (<code>inflow</code>) à partir de ses valeurs passées et des variables explicatives <code>rainfall</code> et <code>snowmelt</code>, puis mesurer l'apport de l'apprentissage statistique et de l'apprentissage profond par rapport à des références simples.",
+        "dataTitle": "Données",
+        "data": "Série historique de 1953 à 1982, au pas du quart de mois : 1 440 observations (48 par an). Le débit entrant est la variable cible ; les précipitations et la fonte nivale sont les variables explicatives.",
+        "methodTitle": "Méthodologie",
+        "method": [
+          {"label": "Cadrage scientifique", "text": "problématique, variable cible, horizon de prévision, objectifs expérimentaux."},
+          {"label": "Compréhension des données", "text": "structure, qualité, cohérence temporelle."},
+          {"label": "Analyse exploratoire", "text": "statistiques descriptives, distributions, corrélations, saisonnalité, ACF/PACF."},
+          {"label": "Prétraitement et feature engineering", "text": "valeurs manquantes, standardisation, variables retardées (lags 1, 3, 6 et 12), variables calendaires et agrégées, prévention des fuites de données."},
+          {"label": "Modélisation prédictive (méthodes envisagées)", "text": "références (persistance, naïf saisonnier, moyenne et moyenne mobile, régression simple) ; apprentissage automatique (régression linéaire, Ridge, Lasso, forêts aléatoires, SVR, HistGradientBoosting, XGBoost) ; apprentissage profond (MLP, LSTM et, éventuellement, GRU)."},
+          {"label": "Interprétation et restitution", "text": "comparaison des modèles, rôle des variables explicatives, visualisation des prévisions, rapport scientifique et technique."}
+        ],
+        "validationTitle": "Validation et évaluation",
+        "validation": "Découpage chronologique et validation à origine glissante (rolling origin), afin de respecter l'ordre temporel des observations ; analyse des erreurs ; métriques MAE, RMSE, R² et MAPE selon leur pertinence.",
+        "progressTitle": "Avancement",
+        "progress": [
+          {"label": "Réalisé", "text": "choix du sujet, formulation de la problématique, identification de la variable cible et des variables explicatives, définition de la méthodologie."},
+          {"label": "À préciser", "text": "horizon de prévision et protocole expérimental."},
+          {"label": "À venir", "text": "compréhension des données, analyse exploratoire, prétraitement, modélisation, validation et restitution."}
+        ],
+        "progressNote": "Aucun résultat n'est publié à ce stade ; cette fiche sera actualisée au fil du projet.",
+        "toolsTitle": "Outils et technologies",
+        "tools": "Python, NumPy, Pandas, Matplotlib, Scikit-learn, Jupyter Notebook."
+      }
+    },
     "master": {
       "kicker": "MASTER · 2016 — 2018",
       "title": "Informatique — Recherche opérationnelle & optimisation",
