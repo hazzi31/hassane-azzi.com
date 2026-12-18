@@ -17,6 +17,11 @@ const masterLinks = [
 
 type DetailItem = {label: string; text: string};
 
+// RCP209 card: collapsible full description (education.rcp209.details in
+// messages/*.json, .edu-details styles in globals.css). Temporarily hidden;
+// set to true to show it again.
+const showDetailedDescription = false;
+
 export default async function EducationSection() {
   const t = await getTranslations();
   const rcpMethod = t.raw('education.rcp209.details.method') as DetailItem[];
@@ -75,30 +80,32 @@ export default async function EducationSection() {
           <div className="tags" role="list" aria-label={t('education.rcp209.tagsLabel')}>
             {(t.raw('education.rcp209.tags') as string[]).map(tag => <span role="listitem" key={tag}>{tag}</span>)}
           </div>
-          <details className="edu-details">
-            <summary>{t('education.rcp209.details.label')}</summary>
-            <div className="edu-details-body">
-              <h4>{t('education.rcp209.details.contextTitle')}</h4>
-              <p>{t('education.rcp209.details.context')}</p>
-              <h4>{t('education.rcp209.details.objectiveTitle')}</h4>
-              <p>{t.rich('education.rcp209.details.objective', {code: (chunks) => <code>{chunks}</code>})}</p>
-              <h4>{t('education.rcp209.details.dataTitle')}</h4>
-              <p>{t('education.rcp209.details.data')}</p>
-              <h4>{t('education.rcp209.details.methodTitle')}</h4>
-              <ol>
-                {rcpMethod.map((item) => <li key={item.label}><strong>{item.label}</strong>{sep}{item.text}</li>)}
-              </ol>
-              <h4>{t('education.rcp209.details.validationTitle')}</h4>
-              <p>{t('education.rcp209.details.validation')}</p>
-              <h4>{t('education.rcp209.details.progressTitle')}</h4>
-              <ul>
-                {rcpProgress.map((item) => <li key={item.label}><strong>{item.label}</strong>{sep}{item.text}</li>)}
-              </ul>
-              <p>{t('education.rcp209.details.progressNote')}</p>
-              <h4>{t('education.rcp209.details.toolsTitle')}</h4>
-              <p>{t('education.rcp209.details.tools')}</p>
-            </div>
-          </details>
+          {showDetailedDescription && (
+            <details className="edu-details">
+              <summary>{t('education.rcp209.details.label')}</summary>
+              <div className="edu-details-body">
+                <h4>{t('education.rcp209.details.contextTitle')}</h4>
+                <p>{t('education.rcp209.details.context')}</p>
+                <h4>{t('education.rcp209.details.objectiveTitle')}</h4>
+                <p>{t.rich('education.rcp209.details.objective', {code: (chunks) => <code>{chunks}</code>})}</p>
+                <h4>{t('education.rcp209.details.dataTitle')}</h4>
+                <p>{t('education.rcp209.details.data')}</p>
+                <h4>{t('education.rcp209.details.methodTitle')}</h4>
+                <ol>
+                  {rcpMethod.map((item) => <li key={item.label}><strong>{item.label}</strong>{sep}{item.text}</li>)}
+                </ol>
+                <h4>{t('education.rcp209.details.validationTitle')}</h4>
+                <p>{t('education.rcp209.details.validation')}</p>
+                <h4>{t('education.rcp209.details.progressTitle')}</h4>
+                <ul>
+                  {rcpProgress.map((item) => <li key={item.label}><strong>{item.label}</strong>{sep}{item.text}</li>)}
+                </ul>
+                <p>{t('education.rcp209.details.progressNote')}</p>
+                <h4>{t('education.rcp209.details.toolsTitle')}</h4>
+                <p>{t('education.rcp209.details.tools')}</p>
+              </div>
+            </details>
+          )}
         </div>
         <div className="edu-card">
           <p className="kicker">{t('education.master.kicker')}</p>
