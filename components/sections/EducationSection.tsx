@@ -9,6 +9,10 @@ const cnamLink = "https://www.cnam.fr/formation/sciences/mathematiques/certifica
 const masterLinks = [
   "https://www.utoulouse.fr/decouvrir-nos-diplomes/master-parcours-recherche-operationnelle-optimisation-ro",
   "https://m2rit-ro.recherche.enac.fr/",
+  // "Que sont devenus nos étudiants ?" page (class of 2017). The page has no
+  // anchor on names: the text fragment scrolls to and highlights the entry
+  // (browsers without text fragments open the page at the top).
+  "https://m2rit-ro.recherche.enac.fr/?page_id=121#:~:text=AZZI%20Hassane%20(UPS)",
 ] as const;
 
 export default async function EducationSection() {
