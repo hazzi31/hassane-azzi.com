@@ -15,8 +15,14 @@ const masterLinks = [
   "https://m2rit-ro.recherche.enac.fr/?page_id=121#:~:text=AZZI%20Hassane%20(UPS)",
 ] as const;
 
+type DetailItem = {label: string; text: string};
+
 export default async function EducationSection() {
   const t = await getTranslations();
+  const rcpMethod = t.raw('education.rcp209.details.method') as DetailItem[];
+  const rcpProgress = t.raw('education.rcp209.details.progress') as DetailItem[];
+  // "Label : text" (FR) / "Label: text" (EN).
+  const sep = t('education.rcp209.details.separator');
 
   return (
     <section className="section education page-section" id="education">
@@ -48,6 +54,51 @@ export default async function EducationSection() {
               </a>
             </li>
           </ul>
+        </div>
+        {/* RCP209 academic project (CNAM certificate). In progress: methodology
+            only, no experimental results until they are verified. */}
+        <div className="edu-card">
+          <div className="edu-head">
+            <p className="kicker">{t('education.rcp209.kicker')}</p>
+            <span className="edu-status">{t('education.rcp209.status')}</span>
+          </div>
+          <h3>{t('education.rcp209.title')}</h3>
+          <p>
+            {t('education.rcp209.institution')}{' · '}
+            {/* Official CNAM module title, kept in French in both languages. */}
+            <span lang="fr">{t('education.rcp209.module')}</span>
+          </p>
+          <p className="edu-meta">
+            {t('education.rcp209.programme')}{' · '}{t('education.rcp209.domain')}
+          </p>
+          <p className="edu-programme">{t('education.rcp209.summary')}</p>
+          <div className="tags" role="list" aria-label={t('education.rcp209.tagsLabel')}>
+            {(t.raw('education.rcp209.tags') as string[]).map(tag => <span role="listitem" key={tag}>{tag}</span>)}
+          </div>
+          <details className="edu-details">
+            <summary>{t('education.rcp209.details.label')}</summary>
+            <div className="edu-details-body">
+              <h4>{t('education.rcp209.details.contextTitle')}</h4>
+              <p>{t('education.rcp209.details.context')}</p>
+              <h4>{t('education.rcp209.details.objectiveTitle')}</h4>
+              <p>{t.rich('education.rcp209.details.objective', {code: (chunks) => <code>{chunks}</code>})}</p>
+              <h4>{t('education.rcp209.details.dataTitle')}</h4>
+              <p>{t('education.rcp209.details.data')}</p>
+              <h4>{t('education.rcp209.details.methodTitle')}</h4>
+              <ol>
+                {rcpMethod.map((item) => <li key={item.label}><strong>{item.label}</strong>{sep}{item.text}</li>)}
+              </ol>
+              <h4>{t('education.rcp209.details.validationTitle')}</h4>
+              <p>{t('education.rcp209.details.validation')}</p>
+              <h4>{t('education.rcp209.details.progressTitle')}</h4>
+              <ul>
+                {rcpProgress.map((item) => <li key={item.label}><strong>{item.label}</strong>{sep}{item.text}</li>)}
+              </ul>
+              <p>{t('education.rcp209.details.progressNote')}</p>
+              <h4>{t('education.rcp209.details.toolsTitle')}</h4>
+              <p>{t('education.rcp209.details.tools')}</p>
+            </div>
+          </details>
         </div>
         <div className="edu-card">
           <p className="kicker">{t('education.master.kicker')}</p>

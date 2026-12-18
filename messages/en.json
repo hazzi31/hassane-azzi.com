@@ -178,6 +178,48 @@
       "linksLabel": "Programme link",
       "linkLabel": "Official CNAM programme page"
     },
+    "rcp209": {
+      "kicker": "ACADEMIC PROJECT · RCP209",
+      "status": "In progress",
+      "title": "Lake Inflow Prediction",
+      "institution": "Conservatoire national des arts et métiers (CNAM)",
+      "module": "RCP209 – Apprentissage statistique : modélisation décisionnelle et apprentissage profond",
+      "programme": "Specialization Certificate in Artificial Intelligence and Scientific Computing",
+      "domain": "Machine Learning for Hydrological Forecasting",
+      "summary": "Machine learning applied to hydrological forecasting: predicting inflows to Lac Saint-Jean (Quebec, Canada) from the lake's inflow history and the watershed's hydrometeorological drivers—precipitation and snowmelt. The project combines time series analysis and predictive modeling, benchmarking baseline forecasts, machine learning methods, and recurrent neural networks under a time-ordered validation protocol. The methodology is defined; experimental work is upcoming.",
+      "tagsLabel": "Skills involved",
+      "tags": ["Hydrological forecasting", "Time series analysis", "Predictive modeling", "Deep learning · Recurrent neural networks", "Feature engineering", "Time-series cross-validation", "Python & scikit-learn"],
+      "details": {
+        "label": "View full description",
+        "separator": ": ",
+        "contextTitle": "Context and problem statement",
+        "context": "Inflow forecasts support water resources management: anticipating floods and low-flow periods, planning storage, and balancing competing uses. In a northern watershed, inflow is driven largely by precipitation and snowmelt, with strong seasonality and lagged responses. The project frames the problem as multivariate time series forecasting.",
+        "objectiveTitle": "Scientific objective",
+        "objective": "Build predictive models of lake inflow (<code>inflow</code>) from its past values and the explanatory variables <code>rainfall</code> and <code>snowmelt</code>, and quantify the added value of statistical learning and deep learning over simple baselines.",
+        "dataTitle": "Data",
+        "data": "Historical series from 1953 to 1982 at a quarter-monthly time step: 1,440 observations (48 per year), with inflow as the target and precipitation and snowmelt as predictors.",
+        "methodTitle": "Methodology",
+        "method": [
+          {"label": "Problem framing", "text": "problem definition, target variable, forecast horizon, experimental objectives."},
+          {"label": "Data understanding", "text": "structure, quality, temporal consistency."},
+          {"label": "Exploratory data analysis", "text": "descriptive statistics, distributions, correlations, seasonality, ACF/PACF."},
+          {"label": "Preprocessing and feature engineering", "text": "missing values, standardization, lagged features (lags 1, 3, 6, and 12), calendar and aggregate features, data leakage prevention."},
+          {"label": "Predictive modeling (planned methods)", "text": "baselines (persistence, seasonal naive, mean and moving average, simple regression); machine learning (linear regression, ridge, lasso, random forest, SVR, HistGradientBoosting, XGBoost); deep learning (MLP, LSTM, and possibly GRU)."},
+          {"label": "Interpretation and reporting", "text": "model comparison, role of the explanatory variables, forecast visualization, scientific and technical report."}
+        ],
+        "validationTitle": "Validation and evaluation",
+        "validation": "Chronological train/test split and rolling-origin validation to preserve the temporal order of observations; error analysis; MAE, RMSE, R², and MAPE where appropriate.",
+        "progressTitle": "Progress",
+        "progress": [
+          {"label": "Completed", "text": "topic selection, problem formulation, identification of the target and explanatory variables, methodology design."},
+          {"label": "To be defined", "text": "forecast horizon and experimental protocol."},
+          {"label": "Upcoming", "text": "data understanding, exploratory analysis, preprocessing, modeling, validation, and reporting."}
+        ],
+        "progressNote": "No results are reported yet; this page will be updated as the project advances.",
+        "toolsTitle": "Tools and technologies",
+        "tools": "Python, NumPy, Pandas, Matplotlib, scikit-learn, Jupyter Notebook."
+      }
+    },
     "master": {
       "kicker": "MASTER'S DEGREE · 2016 — 2018",
       "title": "Computer Science — Operations Research & Optimization",

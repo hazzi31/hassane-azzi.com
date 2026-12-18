@@ -122,11 +122,29 @@ h2, .section-title { font-size: clamp(2.8rem, 5vw, 5.8rem); line-height: .92; le
 .edu-card { border: 1px solid var(--line); padding: 34px; background: rgba(255,255,255,.25); }
 .edu-card h3 { font-size: 1.65rem; letter-spacing: -.04em; margin: 18px 0; }
 .edu-card p:not(.kicker) { color: var(--muted); }
-.edu-grid > div:first-child { grid-row: span 2; }
+/* The section title spans the rows of the cards stacked in the right column (CNAM, RCP209 project, Master). */
+.edu-grid > div:first-child { grid-row: span 3; }
 .edu-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .edu-status { font-size: .58rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); border: 1px solid var(--ink); border-radius: 99px; padding: 3px 9px; }
 .edu-card .edu-meta { font-size: .85rem; margin: -6px 0 16px; }
 .edu-card .edu-programme { font-size: .9rem; line-height: 1.55; margin: 0 0 18px; }
+/* Collapsible full description of a project card (native <details>). */
+.edu-details { margin-top: 24px; border-top: 1px solid var(--line); }
+.edu-details summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0 2px; cursor: pointer; list-style: none; font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--ink); }
+.edu-details summary::-webkit-details-marker { display: none; }
+/* Chevron drawn with borders: no generated text, so it is not read as part of the label. */
+.edu-details summary::after { content: ""; flex-shrink: 0; width: 7px; height: 7px; margin: 0 4px 4px 0; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform .2s ease; }
+.edu-details[open] summary::after { margin-bottom: 0; transform: rotate(-135deg); }
+.edu-details summary:hover { opacity: .55; }
+.edu-details summary:focus-visible { outline: 2px solid #5f8800; outline-offset: 2px; }
+.edu-details-body { padding-top: 6px; }
+.edu-details-body h4 { font-size: .7rem; letter-spacing: .16em; font-weight: 800; text-transform: uppercase; color: #698f06; margin: 22px 0 8px; }
+.edu-details-body p, .edu-details-body li { color: var(--muted); font-size: .875rem; line-height: 1.55; }
+.edu-details-body p { margin: 0 0 10px; }
+.edu-details-body ol, .edu-details-body ul { margin: 0 0 10px; padding-left: 18px; }
+.edu-details-body li { margin-bottom: 6px; }
+.edu-details-body strong { color: var(--ink); font-weight: 700; }
+.edu-details-body code { font-size: .8rem; padding: 1px 5px; border-radius: 4px; background: rgba(16, 16, 15, .06); color: var(--ink); }
 .certs-category { margin-bottom: 60px; }
 .certs-category:last-child { margin-bottom: 0; }
 .certs-category-title { font-size: .7rem; letter-spacing: .16em; font-weight: 800; text-transform: uppercase; color: var(--muted); border-top: 1px solid var(--line); padding-top: 17px; margin-bottom: 20px; }
