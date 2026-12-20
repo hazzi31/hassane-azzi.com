@@ -63,11 +63,15 @@ function toDate(yearMonth: string): Date {
   return new Date(Date.UTC(year, month - 1, 1));
 }
 
-// Localized month labels, e.g. "Sept. 2026" (fr) / "Sep 2026" (en),
-// "Janv.–mai 2019" (fr) / "Jan–May 2019" (en).
-function formatPeriod(locale: string, start: string, end?: string): string {
+// Localized full date, e.g. "22 octobre 2024" (fr) / "October 22, 2024" (en).
+function formatDate(locale: string, date: string): string {
+  const label = new Intl.DateTimeFormat(locale, {dateStyle: 'long', timeZone: 'UTC'}).format(new Date(date));
+  return locale === 'fr' ? label.replace(/^1 /, '1er ') : label;
+}
+
+// Localized month range, e.g. "Janv.–mai 2019" (fr) / "Jan–May 2019" (en).
+function formatPeriod(locale: string, start: string, end: string): string {
   const monthYear = new Intl.DateTimeFormat(locale, {month: 'short', year: 'numeric', timeZone: 'UTC'});
-  if (!end) return capitalize(monthYear.format(toDate(start)));
   const sameYear = start.slice(0, 4) === end.slice(0, 4);
   const first = sameYear
     ? new Intl.DateTimeFormat(locale, {month: 'short', timeZone: 'UTC'}).format(toDate(start))
@@ -105,7 +109,7 @@ export default async function CertificationsPage({
     domains: c.domains,
     url: c.url,
     linkLabel: linkLabels[c.linkKind],
-    dateLabel: c.date ? formatPeriod(locale, c.date, c.dateEnd) : undefined,
+    dateLabel: c.date ? (c.dateEnd ? formatPeriod(locale, c.date, c.dateEnd) : formatDate(locale, c.date)) : undefined,
     dateTime: c.date ? (c.dateEnd ? `${c.date}/${c.dateEnd}` : c.date) : undefined,
     skills: c.skills,
     skillsLang: c.skillsLang ?? c.titleLang,
