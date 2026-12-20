@@ -1,9 +1,12 @@
-// Certification catalogue (47 entries).
+// Certification catalogue (79 entries).
 //
 // - `title` is the original title of the certificate and is never translated.
 // - `issuer` is set only when the certificate names it; otherwise only the
 //   training `platform` is shown.
-// - `date` is set only when a source gives it. Nothing is inferred.
+// - `date` is the date shown on the certificate or its verification page.
+//   Nothing is inferred; unconfirmed dates are left out (except the C44 period).
+// - `skills` of the L entries are those listed on the official pages. The skills
+//   of the C and N entries come from the CV and are not verified with the issuers.
 // - Overlapping courses and specialisations are kept as separate entries.
 
 export const certDomains = [
@@ -13,6 +16,9 @@ export const certDomains = [
   'cpp',
   'java',
   'software-engineering',
+  'linux-systems',
+  'data-computing',
+  'cloud-devops',
 ] as const;
 
 export type CertDomain = (typeof certDomains)[number];
@@ -25,7 +31,7 @@ export const legacyCertDomains: Record<string, CertDomain> = {
 export type CertLinkKind = 'certificate' | 'course' | 'share' | 'link';
 
 export type Certification = {
-  /** Stable reference (C1–C44, N1–N3). */
+  /** Stable reference (C1–C44, N1–N3, L1–L32). */
   id: string;
   title: string;
   titleLang: 'en' | 'fr';
@@ -35,10 +41,12 @@ export type Certification = {
   domains: CertDomain[];
   url?: string;
   linkKind: CertLinkKind;
-  /** 'YYYY-MM' */
+  /** 'YYYY-MM-DD', or 'YYYY-MM' for the start of a period. */
   date?: string;
   /** 'YYYY-MM', for a period (date → dateEnd). */
   dateEnd?: string;
+  /** What the linked page does not confirm. Not displayed. */
+  unverified?: ('title' | 'date' | 'completion')[];
   skills: string[];
   /** Language of the skills list when it differs from `titleLang`. */
   skillsLang?: 'en' | 'fr';
@@ -55,6 +63,7 @@ export const certifications: Certification[] = [
     domains: ['optimization'],
     url: 'https://www.coursera.org/account/accomplishments/records/VJ84RK6QKSAM',
     linkKind: 'certificate',
+    unverified: ['title', 'date'],
     skills: ['Discrete Optimization', 'Combinatorial Optimization', 'Operations Research', 'Integer Programming', 'Linear Programming', 'Graph Theory', 'Algorithms', 'Mathematical Modeling', 'Computational Optimization'],
   },
   {
@@ -66,6 +75,7 @@ export const certifications: Certification[] = [
     domains: ['optimization'],
     url: 'https://courses.edx.org/certificates/b98ea9ee88fa470eaacd01e11c1485aa',
     linkKind: 'certificate',
+    date: '2023-11-25',
     skills: ['Recherche opérationnelle', 'Optimisation mathématique', 'Modélisation mathématique', 'Aide à la décision', 'Programmation linéaire', 'Programmation en nombres entiers', 'Analyse décisionnelle', 'Optimisation des systèmes'],
   },
   {
@@ -77,6 +87,7 @@ export const certifications: Certification[] = [
     domains: ['optimization', 'ml-ai'],
     url: 'https://www.udemy.com/course/intro-to-optimization-pt1/?srsltid=AfmBOoreof0iSpvewmnWWe5dYaWg_9gej6t2KWkh-',
     linkKind: 'course',
+    unverified: ['title', 'date', 'completion'],
     skills: ['Mathematical Optimization', 'Operations Research', 'Data Science', 'Optimization Modeling', 'Linear Programming', 'Mixed-Integer Programming', 'Decision Optimization', 'Python', 'Predictive Analytics', 'Prescriptive Analytics'],
   },
   {
@@ -88,6 +99,7 @@ export const certifications: Certification[] = [
     domains: ['optimization'],
     url: 'https://courses.edx.org/certificates/fbf1e4ce6402455b985985ccd3dedda8',
     linkKind: 'certificate',
+    date: '2021-07-31',
     skills: ['Operations Research', 'Mathematical Optimization', 'Mathematical Modeling', 'Linear Programming', 'Integer Programming', 'Decision Analysis', 'Optimization Algorithms', 'Problem Solving', 'Python'],
   },
   {
@@ -99,6 +111,7 @@ export const certifications: Certification[] = [
     domains: ['optimization'],
     url: 'https://courses.edx.org/certificates/d022b2b077c94b73b87f679cdf9d6361',
     linkKind: 'certificate',
+    date: '2020-11-12',
     skills: ['Linear Optimization', 'Linear Programming', 'Mathematical Optimization', 'Operations Research', 'Convex Optimization', 'Optimization Algorithms', 'Mathematical Modeling', 'Duality Theory', 'Sensitivity Analysis'],
   },
   {
@@ -110,6 +123,7 @@ export const certifications: Certification[] = [
     domains: ['optimization'],
     url: 'https://courses.edx.org/certificates/905e80bf03af40d2b72c8596e62f5a4e',
     linkKind: 'certificate',
+    date: '2020-11-14',
     skills: ['Network Optimization', 'Discrete Optimization', 'Combinatorial Optimization', 'Graph Theory', 'Shortest Path Algorithms', 'Minimum Spanning Trees', 'Network Flow Optimization', 'Integer Programming', 'Operations Research'],
   },
   {
@@ -121,6 +135,7 @@ export const certifications: Certification[] = [
     domains: ['optimization'],
     url: 'https://courses.edx.org/certificates/35dcbfd5c860423f9ce239fe71c2342f',
     linkKind: 'certificate',
+    date: '2020-11-29',
     skills: ['Nonlinear Optimization', 'Unconstrained Optimization', 'Mathematical Optimization', 'Gradient Descent', "Newton's Method", 'Optimization Algorithms', 'Numerical Optimization', 'Mathematical Modeling', 'Applied Mathematics'],
   },
   {
@@ -131,6 +146,7 @@ export const certifications: Certification[] = [
     domains: ['optimization'],
     url: 'https://courses.cognitiveclass.ai/certificates/9a7f9df6a4c14025a4bbb369736391c8',
     linkKind: 'certificate',
+    date: '2021-03-07',
     skills: ['Mathematical Optimization', 'Operations Research', 'Business Optimization', 'Decision Analysis', 'Linear Programming', 'Integer Programming', 'Optimization Modeling', 'Resource Allocation', 'Prescriptive Analytics'],
   },
   {
@@ -142,6 +158,7 @@ export const certifications: Certification[] = [
     domains: ['optimization'],
     url: 'https://courses.edx.org/certificates/d2ed75dc731e4b77887aa6f65a2b208f',
     linkKind: 'certificate',
+    date: '2021-12-23',
     skills: ['Mathematical Optimization', 'Engineering Optimization', 'Operations Research', 'Linear Programming', 'Nonlinear Optimization', 'Mathematical Modeling', 'Numerical Optimization', 'Optimization Algorithms', 'Engineering Problem Solving'],
   },
   {
@@ -152,6 +169,7 @@ export const certifications: Certification[] = [
     domains: ['optimization', 'ml-ai', 'python'],
     url: 'https://www.udemy.com/certificate/UC-bc018bd1-ed72-4634-912c-0d4e33ce67fd/',
     linkKind: 'certificate',
+    date: '2022-04-18',
     skills: ['Artificial Intelligence', 'Optimization Algorithms', 'Python', 'Mathematical Optimization', 'Operations Research', 'Metaheuristics', 'Search Algorithms', 'Combinatorial Optimization', 'Algorithm Design'],
   },
   {
@@ -162,6 +180,7 @@ export const certifications: Certification[] = [
     domains: ['optimization', 'python'],
     url: 'https://www.udemy.com/certificate/UC-c1a5b14b-7a9c-49c5-bb2a-f891de7af8c3/',
     linkKind: 'certificate',
+    date: '2022-08-28',
     skills: ['Python', 'Pyomo', 'Mathematical Optimization', 'Operations Research', 'Optimization Modeling', 'Linear Programming', 'Mixed-Integer Linear Programming', 'Nonlinear Programming', 'Solver Integration'],
   },
   {
@@ -172,6 +191,7 @@ export const certifications: Certification[] = [
     domains: ['optimization', 'python'],
     url: 'https://www.udemy.com/certificate/UC-ff4626ff-60c2-4e85-9ed1-27bb6b63475c/',
     linkKind: 'certificate',
+    date: '2024-11-01',
     skills: ['Operations Research', 'Mathematical Optimization', 'Python', 'Pyomo', 'Linear Programming', 'Integer Programming', 'Optimization Modeling', 'Algorithm Design', 'Decision Support Systems'],
   },
   {
@@ -182,6 +202,7 @@ export const certifications: Certification[] = [
     domains: ['optimization', 'python'],
     url: 'https://www.udemy.com/certificate/UC-6180b999-613c-4407-8367-a0d76cb363f4/',
     linkKind: 'certificate',
+    date: '2022-11-27',
     skills: ['Operations Research', 'Python', 'Mathematical Optimization', 'Linear Programming', 'Integer Programming', 'Optimization Modeling', 'Constraint Modeling', 'Solver Integration', 'Decision Optimization'],
   },
   {
@@ -192,6 +213,7 @@ export const certifications: Certification[] = [
     domains: ['optimization', 'python'],
     url: 'https://www.udemy.com/certificate/UC-2979b0a3-f16a-48a8-ae11-7ceba1854269/',
     linkKind: 'certificate',
+    date: '2021-04-05',
     skills: ['Pyomo', 'Python', 'Mathematical Programming', 'Mathematical Optimization', 'Linear Programming', 'Mixed-Integer Programming', 'Nonlinear Optimization', 'Optimization Modeling', 'Operations Research'],
   },
   {
@@ -202,7 +224,7 @@ export const certifications: Certification[] = [
     domains: ['optimization'],
     url: 'https://catchwisdom.com/certificate/verify/1008351CW1226495',
     linkKind: 'certificate',
-    date: '2026-09',
+    date: '2026-09-20',
     skills: ['Decision Analysis', 'Decision Theory', 'Decision Making Under Uncertainty', 'Risk Analysis', 'Probability Theory', 'Bayesian Statistics', 'Expected Utility Theory', 'Decision Trees', 'Monte Carlo Simulation', 'Sensitivity Analysis', 'Scenario Planning', 'Robust Decision Making', 'Value of Information', 'Real Options Analysis', 'Statistical Modeling'],
   },
   {
@@ -214,6 +236,7 @@ export const certifications: Certification[] = [
     domains: ['optimization'],
     url: 'https://www.coursera.org/account/accomplishments/records/501ELSN28AX9',
     linkKind: 'certificate',
+    date: '2026-04-16',
     skills: ['Operations Research', 'Mathematical Modeling', 'Model Optimization', 'Mathematical Optimization', 'Linear Programming', 'Integer Programming', 'Decision Analysis', 'Optimization Modeling', 'Applied Mathematics'],
   },
   {
@@ -225,6 +248,7 @@ export const certifications: Certification[] = [
     domains: ['optimization'],
     url: 'https://www.coursera.org/account/accomplishments/records/64LGZP60WHT6',
     linkKind: 'certificate',
+    date: '2026-04-26',
     skills: ['Operations Research', 'Optimization Algorithms', 'Linear Algebra', 'Algorithms', 'Mathematical Optimization', 'Combinatorial Optimization', 'Discrete Optimization', 'Linear Programming', 'Integer Programming'],
   },
   {
@@ -236,7 +260,19 @@ export const certifications: Certification[] = [
     domains: ['optimization'],
     url: 'https://www.coursera.org/account/accomplishments/records/ASX2K0EY4QDG',
     linkKind: 'certificate',
+    date: '2026-05-10',
     skills: ['Operations Research', 'Mathematical Optimization', 'Mathematical Modeling', 'Linear Programming', 'Integer Programming', 'Stochastic Optimization', 'Decision Theory', 'Network Modeling', 'Machine Learning', 'Applied Mathematics'],
+  },
+  {
+    id: 'L6',
+    title: 'Real-World Mathematical Optimization Problems',
+    titleLang: 'en',
+    platform: 'Udemy',
+    domains: ['optimization'],
+    url: 'https://www.udemy.com/certificate/UC-ca4af2c5-dccc-44be-b9ee-007369b26db2/',
+    linkKind: 'certificate',
+    date: '2021-04-25',
+    skills: [],
   },
 
   // ── Machine Learning, Data Science & AI ────────────────────────────────
@@ -249,6 +285,7 @@ export const certifications: Certification[] = [
     domains: ['ml-ai'],
     url: 'https://www.coursera.org/account/accomplishments/specialization/2HM0J7K2W3JL',
     linkKind: 'certificate',
+    date: '2026-03-27',
     skills: ['Mathematics for Machine Learning', 'Data Science', 'Linear Algebra', 'Calculus', 'Probability Theory', 'Statistics', 'Mathematical Foundations of Machine Learning', 'Python', 'NumPy', 'Statistical Modeling'],
   },
   {
@@ -260,6 +297,7 @@ export const certifications: Certification[] = [
     domains: ['ml-ai'],
     url: 'https://www.coursera.org/account/accomplishments/specialization/RGBZDC3I2176',
     linkKind: 'certificate',
+    date: '2025-12-26',
     skills: ['Mathematics for Machine Learning', 'Linear Algebra', 'Multivariate Calculus', 'Principal Component Analysis (PCA)', 'Mathematical Modeling', 'Probability Theory', 'Optimization', 'Dimensionality Reduction'],
   },
   {
@@ -271,6 +309,7 @@ export const certifications: Certification[] = [
     domains: ['ml-ai'],
     url: 'https://www.coursera.org/account/accomplishments/specialization/K6GSASYL9U9A',
     linkKind: 'certificate',
+    date: '2025-08-20',
     skills: ['Machine Learning', 'Supervised Learning', 'Unsupervised Learning', 'Neural Networks', 'Decision Trees', 'Classification', 'Regression', 'Clustering', 'Model Evaluation', 'Python'],
   },
   {
@@ -282,6 +321,7 @@ export const certifications: Certification[] = [
     domains: ['ml-ai'],
     url: 'https://www.coursera.org/account/accomplishments/records/VRE79P31PMSA',
     linkKind: 'certificate',
+    date: '2025-08-16',
     skills: ['Machine Learning', 'Neural Networks', 'Deep Learning', 'Decision Trees', 'Classification', 'Regression', 'TensorFlow', 'Model Evaluation', 'Bias and Variance', 'Python'],
   },
   {
@@ -293,6 +333,7 @@ export const certifications: Certification[] = [
     domains: ['ml-ai'],
     url: 'https://www.coursera.org/account/accomplishments/records/EB2TXSU46F4B',
     linkKind: 'certificate',
+    date: '2025-08-16',
     skills: ['Supervised Learning', 'Machine Learning', 'Linear Regression', 'Logistic Regression', 'Classification', 'Regression', 'Gradient Descent', 'Regularization', 'Model Evaluation', 'Python'],
   },
   {
@@ -304,6 +345,7 @@ export const certifications: Certification[] = [
     domains: ['ml-ai'],
     url: 'https://courses.edx.org/certificates/9834b6fac26945968d4a1bfe18de90bd',
     linkKind: 'certificate',
+    date: '2021-09-13',
     skills: ['Machine Learning', 'Statistical Learning', 'Supervised Learning', 'Unsupervised Learning', 'Regression', 'Classification', 'Clustering', 'Feature Engineering', 'Model Evaluation', 'Python'],
   },
   {
@@ -314,6 +356,7 @@ export const certifications: Certification[] = [
     domains: ['ml-ai', 'python'],
     url: 'https://courses.cognitiveclass.ai/certificates/f4aa315677a14e439feb5ed8add4f6ae',
     linkKind: 'certificate',
+    date: '2021-02-28',
     skills: ['Machine Learning', 'Python', 'Scikit-Learn', 'Supervised Learning', 'Unsupervised Learning', 'Regression', 'Classification', 'Clustering', 'Model Evaluation', 'Data Preprocessing'],
   },
   {
@@ -324,6 +367,7 @@ export const certifications: Certification[] = [
     domains: ['ml-ai'],
     url: 'https://www.smartcertificate.com/SmartDiploma/Default.aspx?iZrsRKuPtTPnMoPxa4vUY0j8EUyneZnub9MwrFidmpYKlnoV26oP%2fjxQrWvj08k5#/',
     linkKind: 'link',
+    unverified: ['title', 'date'],
     date: '2019-01',
     dateEnd: '2019-05',
     skills: ['Python', 'Data Science', 'Machine Learning'],
@@ -336,6 +380,7 @@ export const certifications: Certification[] = [
     domains: ['ml-ai', 'python'],
     url: 'https://courses.cognitiveclass.ai/certificates/44b4ec97aeba49818dadc178eeae2744',
     linkKind: 'certificate',
+    date: '2021-03-01',
     skills: ['Data Visualization', 'Python', 'Matplotlib', 'Seaborn', 'Pandas', 'Data Analysis', 'Statistical Visualization', 'Exploratory Data Analysis', 'Data Storytelling'],
   },
   {
@@ -346,6 +391,7 @@ export const certifications: Certification[] = [
     domains: ['ml-ai', 'python'],
     url: 'https://courses.cognitiveclass.ai/certificates/e835a8f6e02e40a8a6b039da18dc60d7',
     linkKind: 'certificate',
+    date: '2021-03-01',
     skills: ['Data Analysis', 'Python', 'Pandas', 'NumPy', 'Data Cleaning', 'Data Wrangling', 'Exploratory Data Analysis', 'Statistical Analysis', 'Data Visualization', 'SciPy'],
   },
   {
@@ -356,7 +402,19 @@ export const certifications: Certification[] = [
     domains: ['ml-ai', 'python'],
     url: 'https://courses.cognitiveclass.ai/certificates/b52da9e2c9634c28a22305ea75ad828a',
     linkKind: 'certificate',
+    date: '2021-02-28',
     skills: ['Python', 'Data Science', 'NumPy', 'Pandas', 'Data Analysis', 'Data Visualization', 'Data Manipulation', 'Exploratory Data Analysis', 'Jupyter Notebooks'],
+  },
+  {
+    id: 'L24',
+    title: 'Applied Machine Learning: Algorithms',
+    titleLang: 'en',
+    platform: 'LinkedIn Learning',
+    domains: ['ml-ai'],
+    url: 'https://www.linkedin.com/learning/certificates/c5430efde4746a0badb7013baa3a75a3075ca0be00df5a4123fa50ad374dc38c',
+    linkKind: 'certificate',
+    date: '2024-09-19',
+    skills: ['Machine Learning', 'Artificial Intelligence (AI)', 'Algorithms'],
   },
 
   // ── Python ─────────────────────────────────────────────────────────────
@@ -369,6 +427,7 @@ export const certifications: Certification[] = [
     domains: ['python'],
     url: 'https://courses.edx.org/certificates/d5aa2a57d9914bf2948ff115260db99c',
     linkKind: 'certificate',
+    date: '2021-10-29',
     skills: ['Python', 'Computer Science', 'Algorithms', 'Computational Thinking', 'Problem Solving', 'Data Structures', 'Programming Fundamentals', 'Algorithmic Complexity', 'Software Development'],
   },
   {
@@ -379,6 +438,7 @@ export const certifications: Certification[] = [
     domains: ['python'],
     url: 'https://www.linkedin.com/learning/certificates/3ccf0f4203dfd24593188ece2fc4147b75942aa1aa745f37fa5f47db9cbe5446',
     linkKind: 'certificate',
+    date: '2024-11-22',
     skills: ['Python', 'Advanced Python Programming', 'Object-Oriented Programming', 'Iterators', 'Generators', 'Decorators', 'Exception Handling', 'Modules and Packages', 'Python Best Practices'],
   },
   {
@@ -389,7 +449,67 @@ export const certifications: Certification[] = [
     domains: ['python', 'software-engineering'],
     url: 'https://www.linkedin.com/learning/certificates/a809e5d1ba81e543f17820df567659c895758b2786819b03da9b31957f00d29f',
     linkKind: 'certificate',
+    date: '2024-10-22',
     skills: ['Python', 'Unit Testing', 'Test-Driven Development (TDD)', 'Pytest', 'Test Automation', 'Mocking', 'Code Coverage', 'Refactoring', 'Software Quality Assurance'],
+  },
+  {
+    id: 'L27',
+    title: 'Unit Testing in Python',
+    titleLang: 'en',
+    platform: 'LinkedIn Learning',
+    domains: ['python', 'software-engineering'],
+    url: 'https://www.linkedin.com/learning/certificates/511a6a9dda8ebf9918f3d621d54e2f0c76d8c61f709fad70b8dd10ccb9aa36d9',
+    linkKind: 'certificate',
+    date: '2024-10-22',
+    skills: ['Unit Testing', 'Python (Programming Language)'],
+  },
+  {
+    id: 'L29',
+    title: 'Capstone: Retrieving, Processing, and Visualizing Data with Python',
+    titleLang: 'en',
+    issuer: 'University of Michigan',
+    platform: 'Coursera',
+    domains: ['python'],
+    url: 'https://www.coursera.org/account/accomplishments/records/EGH5L6ZGPC9N',
+    linkKind: 'certificate',
+    date: '2026-04-08',
+    skills: ['Algorithms', 'Data Presentation', 'Data Collection', 'Data Access', 'Data Cleansing', 'Data Manipulation', 'Data Preprocessing', 'Data Visualization', 'Python Programming', 'Web Scraping', 'Computer Programming', 'Data Processing'],
+  },
+  {
+    id: 'L30',
+    title: 'Python Data Structures',
+    titleLang: 'en',
+    issuer: 'University of Michigan',
+    platform: 'Coursera',
+    domains: ['python'],
+    url: 'https://www.coursera.org/account/accomplishments/records/GKVRGKS2K6ST',
+    linkKind: 'certificate',
+    date: '2026-04-07',
+    skills: ['Data Manipulation', 'Data Analysis', 'Software Installation', 'Python Programming', 'Data Structures', 'File I/O', 'Data Processing', 'Development Environment'],
+  },
+  {
+    id: 'L31',
+    title: 'Programming for Everybody (Getting Started with Python)',
+    titleLang: 'en',
+    issuer: 'University of Michigan',
+    platform: 'Coursera',
+    domains: ['python'],
+    url: 'https://www.coursera.org/account/accomplishments/records/SA915PCM2M8O',
+    linkKind: 'certificate',
+    date: '2026-04-07',
+    skills: ['Debugging', 'Software Installation', 'Programming Principles', 'Computer Programming', 'Program Development', 'Python Programming'],
+  },
+  {
+    id: 'L32',
+    title: 'Using Python to Access Web Data',
+    titleLang: 'en',
+    issuer: 'University of Michigan',
+    platform: 'Coursera',
+    domains: ['python'],
+    url: 'https://www.coursera.org/account/accomplishments/records/8S9AQLM10BBY',
+    linkKind: 'certificate',
+    date: '2026-04-09',
+    skills: ['Extensible Markup Language (XML)', 'Restful API', 'JSON', 'Software Installation', 'Web Scraping', 'Web Services', 'Python Programming', 'Application Programming Interface (API)', 'Network Protocols', 'Hypertext Markup Language (HTML)', 'Data Access'],
   },
 
   // ── C / C++ ────────────────────────────────────────────────────────────
@@ -402,6 +522,7 @@ export const certifications: Certification[] = [
     domains: ['cpp'],
     url: 'https://www.coursera.org/account/accomplishments/specialization/BVDM7XVQR6KD',
     linkKind: 'certificate',
+    date: '2026-03-22',
     skills: ['C', 'C++', 'Programming Fundamentals', 'Object-Oriented Programming', 'Data Structures', 'Algorithms', 'Memory Management', 'Pointers', 'Problem Solving'],
   },
   {
@@ -413,6 +534,7 @@ export const certifications: Certification[] = [
     domains: ['cpp'],
     url: 'https://www.coursera.org/account/accomplishments/verify/0TYWE0CIUHIK',
     linkKind: 'certificate',
+    date: '2026-04-09',
     // "C++20" and "Modern C++" restored: DoYouBuzz rendered "++…++" as underline.
     skills: ['C++20', 'Modern C++', 'C++ Standard Library', 'Templates', 'Concepts', 'Ranges', 'Lambda Expressions', 'Generic Programming', 'Object-Oriented Programming', 'Software Design'],
   },
@@ -425,6 +547,7 @@ export const certifications: Certification[] = [
     domains: ['cpp'],
     url: 'https://www.coursera.org/account/accomplishments/specialization/57AWDVIE8ZXO',
     linkKind: 'certificate',
+    date: '2026-01-31',
     // "C++11" and "C++14" restored: DoYouBuzz rendered "++…++" as underline.
     skills: ['Modern C++', 'C++11', 'C++14', 'C++17', 'STL', 'Smart Pointers', 'Move Semantics', 'Lambda Expressions', 'Templates', 'Generic Programming', 'RAII'],
   },
@@ -436,6 +559,7 @@ export const certifications: Certification[] = [
     domains: ['cpp'],
     url: 'https://www.linkedin.com/learning/certificates/5f35e9f8a12256253ce00496ce05855208e027134a74915dd1748c6b1ba3ad95',
     linkKind: 'certificate',
+    unverified: ['title', 'date', 'completion'],
     skills: ['C++', 'Programmation orientée objet', 'Structures de données', 'Algorithmes', 'Gestion de la mémoire', 'Programmation générique', 'STL', 'Débogage', 'Bonnes pratiques de développement logiciel'],
   },
   {
@@ -446,6 +570,7 @@ export const certifications: Certification[] = [
     domains: ['cpp'],
     url: 'https://www.linkedin.com/learning/certificates/ad4504fef91ae82064bb52b782c65007838a25d110abfaab0a4930d0d81e55a6',
     linkKind: 'certificate',
+    date: '2025-01-03',
     skills: ['Modern C++', 'Advanced C++', 'Templates', 'Metaprogramming', 'Move Semantics', 'Perfect Forwarding', 'RAII', 'Smart Pointers', 'STL', 'Generic Programming', 'Performance Optimization'],
   },
   {
@@ -457,6 +582,7 @@ export const certifications: Certification[] = [
     domains: ['cpp'],
     url: 'https://www.coursera.org/account/accomplishments/records/3WB4UVF7LKYM',
     linkKind: 'certificate',
+    date: '2020-09-26',
     skills: ['C++', 'Bases de la programmation', 'Variables et types', 'Structures de contrôle', 'Fonctions', 'Tableaux', 'Algorithmes', 'Résolution de problèmes', 'Débogage'],
   },
   {
@@ -468,6 +594,7 @@ export const certifications: Certification[] = [
     domains: ['cpp'],
     url: 'https://www.coursera.org/account/accomplishments/records/F56P0TRQ3DCJ',
     linkKind: 'certificate',
+    date: '2025-08-21',
     skills: ['C++', 'Programmation orientée objet', 'Classes et objets', 'Encapsulation', 'Héritage', 'Polymorphisme', 'Constructeurs et destructeurs', 'Abstraction', 'Conception logicielle'],
   },
   {
@@ -478,6 +605,7 @@ export const certifications: Certification[] = [
     domains: ['cpp'],
     url: 'https://www.linkedin.com/learning/certificates/f28a782b55463c2345be5fc4efe1844be4e891a53ea1e825aa64240ff10f57ea',
     linkKind: 'certificate',
+    date: '2024-05-03',
     skills: ['C++', 'Parallel Programming', 'Concurrent Programming', 'Multithreading', 'Thread Management', 'Synchronization', 'Mutexes', 'Race Conditions', 'Performance Optimization'],
   },
   {
@@ -488,6 +616,7 @@ export const certifications: Certification[] = [
     domains: ['cpp'],
     url: 'https://www.linkedin.com/learning/certificates/c51e50f838457791fb248e27808e2973a72595eebafd0b47115c62631f1faee4',
     linkKind: 'certificate',
+    date: '2024-05-19',
     skills: ['C++', 'Concurrent Programming', 'Parallel Computing', 'Multithreading', 'Thread Synchronization', 'Atomic Operations', 'Thread Safety', 'Concurrency Patterns', 'Performance Optimization'],
   },
   {
@@ -498,6 +627,7 @@ export const certifications: Certification[] = [
     domains: ['cpp', 'software-engineering'],
     url: 'https://www.linkedin.com/learning/certificates/94c8a5e0632ac9f6449188b6e5311d535eb19878bf98ca9934433d117ffa1eaf',
     linkKind: 'certificate',
+    date: '2024-02-13',
     skills: ['C++', 'Test-Driven Development (TDD)', 'Unit Testing', 'Automated Testing', 'Google Test', 'Test Automation', 'Refactoring', 'Clean Code', 'Software Quality Assurance'],
   },
   {
@@ -509,7 +639,87 @@ export const certifications: Certification[] = [
     domains: ['cpp'],
     url: 'https://www.linkedin.com/learning/certificates/d6bb32a35ee5822cd21052b1de705fa6afa4383a96e8583a6623a1bb929ce009',
     linkKind: 'certificate',
+    date: '2021-12-12',
     skills: ['C Programming', 'Procedural Programming', 'Pointers', 'Memory Management', 'Data Structures', 'Functions', 'File Handling', 'Debugging', 'Compilation'],
+  },
+  {
+    id: 'L1',
+    title: 'C++ Essential Training for Career Changers',
+    titleLang: 'en',
+    platform: 'LinkedIn Learning',
+    domains: ['cpp'],
+    url: 'https://www.linkedin.com/learning/certificates/8f92b6ae31b4ca907554ba9e4c92b34fd359d10143c6cd85628f3bb4048a11d7?trk=share_certificate',
+    linkKind: 'certificate',
+    date: '2021-10-09',
+    skills: ['Tech Career Skills'],
+  },
+  {
+    id: 'L2',
+    title: "L'essentiel de C++ sous Qt 5",
+    titleLang: 'fr',
+    platform: 'LinkedIn Learning',
+    domains: ['cpp'],
+    url: 'https://www.linkedin.com/learning/certificates/ccbc7a20e1ae0babd603d59b2b9ed8b170f9af0b5664242064cc77fab53426d4?trk=share_certificate',
+    linkKind: 'certificate',
+    date: '2021-10-11',
+    skills: ['Qt', 'C++'],
+    skillsLang: 'en',
+  },
+  {
+    id: 'L3',
+    title: 'C++ Best Practices for Developers',
+    titleLang: 'en',
+    platform: 'LinkedIn Learning',
+    domains: ['cpp'],
+    url: 'https://www.linkedin.com/learning/certificates/03448abca88fda5626b80779b3ffddfba569da70561138d63f5ec24d496b0103?trk=share_certificate',
+    linkKind: 'certificate',
+    date: '2021-10-17',
+    skills: ['C++'],
+  },
+  {
+    id: 'L4',
+    title: "L'essentiel de C++ 11",
+    titleLang: 'fr',
+    platform: 'LinkedIn Learning',
+    domains: ['cpp'],
+    url: 'https://www.linkedin.com/learning/certificates/6ed6f865f4ec6923458f34379eab7513a8dd4c51717ba0615689969e92e5035a?trk=share_certificate',
+    linkKind: 'certificate',
+    date: '2021-12-15',
+    skills: ['C++'],
+    skillsLang: 'en',
+  },
+  {
+    id: 'L5',
+    title: 'C++ Standard Template Library',
+    titleLang: 'en',
+    platform: 'LinkedIn Learning',
+    domains: ['cpp'],
+    url: 'https://www.linkedin.com/learning/certificates/adfee72802b8568252519a049428566e279172498fcf9ba8283ee699bda79e05?trk=share_certificate',
+    linkKind: 'certificate',
+    date: '2021-12-19',
+    skills: ['C++'],
+  },
+  {
+    id: 'L9',
+    title: 'Nail Your C++ Interview',
+    titleLang: 'en',
+    platform: 'LinkedIn Learning',
+    domains: ['cpp'],
+    url: 'https://www.linkedin.com/learning/certificates/9bc1a5b8e31d814bda91d5c4dfce17a2aba2b664228bdbe1f19851e0fb52afdf',
+    linkKind: 'certificate',
+    date: '2022-08-25',
+    skills: ['Interview Preparation', 'C++'],
+  },
+  {
+    id: 'L10',
+    title: 'C++ Development: Advanced Concepts, Lambda Expressions, and Best Practices',
+    titleLang: 'en',
+    platform: 'LinkedIn Learning',
+    domains: ['cpp'],
+    url: 'https://www.linkedin.com/learning/certificates/7cbef7128f8d837ab438d53a3aad7301a6ac445e140141835c27e2afd5909c07',
+    linkKind: 'certificate',
+    date: '2024-05-19',
+    skills: ['C++'],
   },
 
   // ── Java ───────────────────────────────────────────────────────────────
@@ -521,6 +731,8 @@ export const certifications: Certification[] = [
     domains: ['java'],
     url: 'https://www.linkedin.com/learning/certificates/a7a596a4bc35968cf2ad7dafa1c1ce5c9d472a0687bba81f4544ae5faf2f8161',
     linkKind: 'certificate',
+    date: '2024-09-08',
+    unverified: ['title'],
     skills: ['Java', 'Programmation orientée objet', 'Collections Java', 'Gestion des exceptions', 'Structures de données', 'Algorithmes', 'JVM', 'Débogage', 'Bonnes pratiques de développement'],
   },
   {
@@ -531,7 +743,66 @@ export const certifications: Certification[] = [
     domains: ['java', 'software-engineering'],
     url: 'https://www.linkedin.com/learning/certificates/cf0f3ef0799b8e23ea68fa836f80175129ce7942974bc15a28ce4f0343c62bde',
     linkKind: 'certificate',
+    date: '2024-10-03',
     skills: ['Java', 'Test-Driven Development (TDD)', 'Unit Testing', 'JUnit', 'Automated Testing', 'Refactoring', 'Clean Code', 'Test Automation', 'Software Quality'],
+  },
+  {
+    id: 'L7',
+    title: 'Java : Niveau avancé',
+    titleLang: 'fr',
+    platform: 'LinkedIn Learning',
+    domains: ['java'],
+    url: 'https://www.linkedin.com/learning/certificates/9a6038b6003f4828221beb5fc3f902be5cab14e41a1b32cbf0fae49c701d1264',
+    linkKind: 'certificate',
+    date: '2024-04-25',
+    skills: ['Java'],
+    skillsLang: 'en',
+  },
+  {
+    id: 'L8',
+    title: 'Java Algorithms',
+    titleLang: 'en',
+    platform: 'LinkedIn Learning',
+    domains: ['java'],
+    url: 'https://www.linkedin.com/learning/certificates/7a66fdd1ac5c24e5a0ea25cd0625a17e581f3207ea753290e75bb10eacb40e85',
+    linkKind: 'certificate',
+    date: '2024-05-05',
+    skills: ['Java', 'Algorithms'],
+  },
+  {
+    id: 'L23',
+    title: 'Advanced Java Programming',
+    titleLang: 'en',
+    platform: 'LinkedIn Learning',
+    domains: ['java'],
+    url: 'https://www.linkedin.com/learning/certificates/6e107ac387308a86721311b6734ba6f2153cb4e6f01c85467638d6a19ceadf22',
+    linkKind: 'certificate',
+    date: '2024-09-18',
+    skills: ['Java'],
+  },
+  {
+    id: 'L25',
+    title: 'Java : Tests et TDD',
+    titleLang: 'fr',
+    platform: 'LinkedIn Learning',
+    domains: ['java', 'software-engineering'],
+    url: 'https://www.linkedin.com/learning/certificates/293fd13b38ec055453aaa8bea405debc4c2c806182e864ee31bea3574434efd2',
+    linkKind: 'certificate',
+    date: '2024-10-18',
+    skills: ['Software Testing', 'Test-Driven Development', 'Java'],
+    skillsLang: 'en',
+  },
+  {
+    id: 'L26',
+    title: 'Démarrer en Java',
+    titleLang: 'fr',
+    platform: 'LinkedIn Learning',
+    domains: ['java'],
+    url: 'https://www.linkedin.com/learning/certificates/86643e8b194c31b5c0e3ca81888256d89c9810b68bf1c2c6f61024b665a64245',
+    linkKind: 'certificate',
+    date: '2024-10-18',
+    unverified: ['title'],
+    skills: [],
   },
 
   // ── Software Engineering ───────────────────────────────────────────────
@@ -544,18 +815,174 @@ export const certifications: Certification[] = [
     domains: ['software-engineering'],
     url: 'https://www.linkedin.com/learning/certificates/2edbf154ef3a8d04b9183fc81c2293f89cc97b478039320d6ce1d2b622efec5a',
     linkKind: 'certificate',
+    date: '2024-04-22',
     skills: ['Software Architecture', 'Software Design', 'Architectural Patterns', 'Design Principles', 'Modularity', 'Scalability', 'Maintainability', 'Software Engineering', 'System Design'],
   },
+  {
+    id: 'L13',
+    title: 'Software Design: Modeling with UML',
+    titleLang: 'en',
+    platform: 'LinkedIn Learning',
+    domains: ['software-engineering'],
+    url: 'https://www.linkedin.com/learning/certificates/d9b8cfd484c4b2abd48f4d568942da7e4d1fdd998369d285dff5fa28785b8f6d',
+    linkKind: 'certificate',
+    date: '2024-06-26',
+    skills: ['Software Design', 'Unified Modeling Language (UML)'],
+  },
+  {
+    id: 'L14',
+    title: '5 secrets pour devenir un bon développeur',
+    titleLang: 'fr',
+    platform: 'LinkedIn Learning',
+    domains: ['software-engineering'],
+    url: 'https://www.linkedin.com/learning/certificates/63b87caa05c0c7dd0277da81a87b7b16d9990d073f70dbb227f249d5c00b9bec',
+    linkKind: 'certificate',
+    date: '2022-04-07',
+    skills: ['Software Development'],
+    skillsLang: 'en',
+  },
+
+  // ── Linux & Systems ───────────────────────────────────────────────────────
   {
     id: 'C43',
     title: 'Linux Commands & Shell Scripting Basics',
     titleLang: 'en',
     issuer: 'IBM',
     platform: 'edX',
-    domains: ['software-engineering'],
+    domains: ['linux-systems'],
     url: 'https://courses.edx.org/certificates/f2381bdab2c540dabd50266ed746883d',
     linkKind: 'certificate',
+    date: '2021-10-09',
     skills: ['Linux', 'Bash', 'Shell Scripting', 'Command-Line Interface (CLI)', 'Unix Commands', 'File System Management', 'Process Management', 'System Administration', 'Automation'],
+  },
+  {
+    id: 'L11',
+    title: 'Learning Debian Linux',
+    titleLang: 'en',
+    platform: 'LinkedIn Learning',
+    domains: ['linux-systems'],
+    url: 'https://www.linkedin.com/learning/certificates/13b33bcdda75e5a8dcbf92989bc915e6af29f0f19ef0c1feb3935b9f77a739ee',
+    linkKind: 'certificate',
+    date: '2024-06-22',
+    skills: ['Debian', 'Linux'],
+  },
+  {
+    id: 'L12',
+    title: 'Linux: Bash Shell and Scripts',
+    titleLang: 'en',
+    platform: 'LinkedIn Learning',
+    domains: ['linux-systems'],
+    url: 'https://www.linkedin.com/learning/certificates/bc9dde10f46c4239d65baf968d6a0c552150d1353170f36838ac2dd0a773fade',
+    linkKind: 'certificate',
+    date: '2024-06-23',
+    skills: ['Bash', 'Linux', 'Shell Scripting'],
+  },
+  {
+    id: 'L28',
+    title: "L'essentiel d'Ubuntu Linux",
+    titleLang: 'fr',
+    platform: 'LinkedIn Learning',
+    domains: ['linux-systems'],
+    url: 'https://www.linkedin.com/learning/certificates/092113c21f3f19a7fd6d614e4b5edaa367a45257b106d9d71b6eaab50d43431c',
+    linkKind: 'certificate',
+    date: '2024-11-21',
+    skills: ['Ubuntu'],
+    skillsLang: 'en',
+  },
+
+  // ── Databases & Scientific Computing ──────────────────────────────────────
+  {
+    id: 'L15',
+    title: 'MATLAB Essential Training',
+    titleLang: 'en',
+    platform: 'LinkedIn Learning',
+    domains: ['data-computing'],
+    url: 'https://www.linkedin.com/learning/certificates/15d12792172a23f7465a635cce768ae8462a3a6443739fd683ac109d579e707f',
+    linkKind: 'certificate',
+    date: '2024-07-07',
+    skills: ['Data Analysis', 'MATLAB'],
+  },
+  {
+    id: 'L16',
+    title: 'Using SQL with C++',
+    titleLang: 'en',
+    platform: 'LinkedIn Learning',
+    domains: ['data-computing', 'cpp'],
+    url: 'https://www.linkedin.com/learning/certificates/77d546a3ab15fe2fc6d4248b0eccd81b28329f8b760e45c907ea54835d5676da',
+    linkKind: 'certificate',
+    date: '2024-07-13',
+    skills: ['SQL', 'C++'],
+  },
+  {
+    id: 'L20',
+    title: 'SQL : Les syntaxes avancées',
+    titleLang: 'fr',
+    platform: 'LinkedIn Learning',
+    domains: ['data-computing'],
+    url: 'https://www.linkedin.com/learning/certificates/e010608171c9bb8e0bdc60e758a27f1876ab35720d64d47cbd053db80e71c2b4',
+    linkKind: 'certificate',
+    date: '2024-07-22',
+    skills: ['SQL'],
+    skillsLang: 'en',
+  },
+
+  // ── Cloud & DevOps ────────────────────────────────────────────────────────
+  {
+    id: 'L17',
+    title: 'Developing CI/CD Solutions with Azure DevOps',
+    titleLang: 'en',
+    platform: 'LinkedIn Learning',
+    domains: ['cloud-devops'],
+    url: 'https://www.linkedin.com/learning/certificates/0a52434895ece0ce8807bdab540dc5eebebcc3704b1dd78cd665656360e8ef66',
+    linkKind: 'certificate',
+    date: '2024-07-17',
+    skills: ['Azure DevOps Services', 'Continuous Integration and Continuous Delivery (CI/CD)'],
+  },
+  {
+    id: 'L18',
+    title: 'Microsoft Azure Fundamentals (AZ-900) Exam Tips',
+    titleLang: 'en',
+    platform: 'LinkedIn Learning',
+    domains: ['cloud-devops'],
+    url: 'https://www.linkedin.com/learning/certificates/5ee208447eae5cab7a886f073bb80468f5298d620c8d141d74de11f286d04b3b',
+    linkKind: 'certificate',
+    date: '2024-07-21',
+    skills: ['Microsoft Azure'],
+  },
+  {
+    id: 'L19',
+    title: 'Apache Kafka Essential Training: Getting Started',
+    titleLang: 'en',
+    platform: 'LinkedIn Learning',
+    domains: ['cloud-devops'],
+    url: 'https://www.linkedin.com/learning/certificates/645a65cbff142be97eb1ca5bef7100e205aeff7ae3c93f96a8b848dae7fa0b42',
+    linkKind: 'certificate',
+    date: '2024-07-22',
+    skills: ['Apache Kafka'],
+  },
+  {
+    id: 'L21',
+    title: "L'essentiel de Google Cloud Platform",
+    titleLang: 'fr',
+    platform: 'LinkedIn Learning',
+    domains: ['cloud-devops'],
+    url: 'https://www.linkedin.com/learning/certificates/5fbc1228f42b718d6140464e8a8e3ac8782bd9f99a5650c5281ae02f16857911',
+    linkKind: 'certificate',
+    date: '2024-08-03',
+    skills: ['Google Cloud Platform (GCP)'],
+    skillsLang: 'en',
+  },
+  {
+    id: 'L22',
+    title: 'Amazon Web Services pour les développeurs / développeuses',
+    titleLang: 'fr',
+    platform: 'LinkedIn Learning',
+    domains: ['cloud-devops'],
+    url: 'https://www.linkedin.com/learning/certificates/468ac38bda71a4b93addd6a0ce270e2fed59d01d3735504596978b8c9cd55d21',
+    linkKind: 'certificate',
+    date: '2024-08-11',
+    skills: ['Amazon Web Services (AWS)'],
+    skillsLang: 'en',
   },
 ];
 

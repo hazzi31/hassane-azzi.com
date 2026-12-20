@@ -232,7 +232,7 @@
     "label": "CERTIFICATIONS",
     "titlePart1": "Continuous ",
     "titleEmphasis": "learning.",
-    "previewText": "{count} certificates from universities and training platforms, grouped into six domains. Search and filter them on the dedicated page.",
+    "previewText": "A catalog of {count} certificates and courses from universities and training platforms, grouped into nine domains, including one course whose completion is not verified. Search and filter them on the dedicated page.",
     "viewAll": "View all {count} certifications"
   },
   "certDomains": {
@@ -241,14 +241,17 @@
     "python": "Python",
     "cpp": "C / C++",
     "java": "Java",
-    "software-engineering": "Software Engineering"
+    "software-engineering": "Software Engineering",
+    "linux-systems": "Linux & Systems",
+    "data-computing": "Databases & Scientific Computing",
+    "cloud-devops": "Cloud & DevOps"
   },
   "certsPage": {
     "metaTitle": "Certifications | Hassane AZZI",
     "metaDescription": "{count} certificates in operations research, optimization, machine learning, data science, Python, C/C++, Java and software engineering, with search and domain filters.",
     "titlePart1": "Certifications & ",
     "titleEmphasis": "courses.",
-    "intro": "{count} certificates, grouped by domain. Titles are shown in their original language. Search by title, organization, platform or skill, or filter by domain.",
+    "intro": "{count} certificates and courses, grouped by domain. Titles are shown in their original language. Search by title, organization, platform or skill, or filter by domain.",
     "searchLabel": "Search certifications",
     "searchPlaceholder": "e.g. Pyomo, linear programming, EPFL",
     "filterLabel": "Filter by domain",
@@ -266,7 +269,7 @@
     "backHome": "Back to home page",
     "links": {
       "certificate": "View certificate",
-      "course": "View course",
+      "course": "View course (completion not verified)",
       "share": "View shared link",
       "link": "Open link"
     }

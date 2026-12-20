@@ -232,7 +232,7 @@
     "label": "CERTIFICATS",
     "titlePart1": "Apprentissage ",
     "titleEmphasis": "continu.",
-    "previewText": "{count} certificats délivrés par des universités et des plateformes de formation, répartis en six domaines. Recherchez-les et filtrez-les sur la page dédiée.",
+    "previewText": "Catalogue de {count} certificats et cours proposés par des universités et des plateformes de formation, répartis en neuf domaines, dont un cours dont l'obtention n'est pas vérifiée. Recherchez-les et filtrez-les sur la page dédiée.",
     "viewAll": "Voir les {count} certificats"
   },
   "certDomains": {
@@ -241,14 +241,17 @@
     "python": "Python",
     "cpp": "C / C++",
     "java": "Java",
-    "software-engineering": "Génie logiciel"
+    "software-engineering": "Génie logiciel",
+    "linux-systems": "Linux & Systèmes",
+    "data-computing": "Bases de données & Calcul scientifique",
+    "cloud-devops": "Cloud & DevOps"
   },
   "certsPage": {
     "metaTitle": "Certificats | Hassane AZZI",
     "metaDescription": "{count} certificats en recherche opérationnelle, optimisation, machine learning, data science, Python, C/C++, Java et génie logiciel, avec recherche et filtres par domaine.",
     "titlePart1": "Certificats & ",
     "titleEmphasis": "formations.",
-    "intro": "{count} certificats, classés par domaine. Les intitulés sont affichés dans leur langue d'origine. Recherchez par intitulé, organisme, plateforme ou compétence, ou filtrez par domaine.",
+    "intro": "{count} certificats et cours, classés par domaine. Les intitulés sont affichés dans leur langue d'origine. Recherchez par intitulé, organisme, plateforme ou compétence, ou filtrez par domaine.",
     "searchLabel": "Rechercher un certificat",
     "searchPlaceholder": "ex. Pyomo, programmation linéaire, EPFL",
     "filterLabel": "Filtrer par domaine",
@@ -266,7 +269,7 @@
     "backHome": "Retour à l'accueil",
     "links": {
       "certificate": "Voir le certificat",
-      "course": "Voir le cours",
+      "course": "Voir le cours (obtention non vérifiée)",
       "share": "Voir le partage",
       "link": "Voir le lien"
     }
