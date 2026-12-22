@@ -18,6 +18,7 @@
     "titleEmphasis": "meilleures décisions.",
     "description": "Je suis Hassane AZZI, ingénieur spécialisé en optimisation mathématique, machine learning et ingénierie logicielle. Je conçois des solutions d'aide à la décision intelligentes pour des systèmes industriels exigeants.",
     "exploreWork": "Voir mes projets",
+    "requestCv": "Demander mon CV",
     "scrollNote": "Défiler pour explorer",
     "profilesLabel": "Profils professionnels et scientifiques"
   },
@@ -280,6 +281,29 @@
     "titleEmphasis": "d'intéressant.",
     "text": "Ouvert aux opportunités d'ingénierie et aux projets techniques ambitieux autour de l'optimisation, de l'IA et de l'ingénierie logicielle.",
     "cta": "M'envoyer un e-mail",
+    "cv": {
+      "title": "CV (PDF) – Accès sur demande",
+      "categories": {
+        "industry": {
+          "title": "Industrie / Ingénierie",
+          "description": "CV destiné aux entreprises, recruteurs et équipes d'ingénierie travaillant sur l'optimisation, la recherche opérationnelle, le Machine Learning et l'intelligence artificielle.",
+          "mailName": "Industrie / Ingénierie"
+        },
+        "academic": {
+          "title": "Académique / Recherche",
+          "description": "CV destiné aux candidatures doctorales, universités, laboratoires de recherche et projets scientifiques en recherche opérationnelle, optimisation mathématique et intelligence artificielle.",
+          "mailName": "Académique / Recherche"
+        }
+      },
+      "languages": {
+        "en": "Anglais",
+        "fr": "Français"
+      },
+      "mail": {
+        "body": "Bonjour,\n\nJe souhaiterais obtenir votre CV.\n\nCatégorie demandée : {category}\nLangue : {language}\nFormat : PDF – Version deux colonnes\n\nJe vous remercie par avance pour votre retour.\n\nCordialement,\n"
+      },
+      "note": "Les CV sont communiqués sur demande afin de préserver la confidentialité des coordonnées personnelles et des références professionnelles."
+    },
     "location": "Toulouse · France",
     "languages": "FR · EN · DE"
   },

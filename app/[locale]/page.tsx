@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {getTranslations} from 'next-intl/server';
 import {setRequestLocale} from 'next-intl/server';
-import {ArrowUpRight, Mail} from "lucide-react";
+import {ArrowUpRight, FileText, Mail} from "lucide-react";
 import {certDomains, certifications, countByDomain} from '../../data/certifications';
 import {sectionPages} from '../../i18n/sections';
 import SiteHeader from '../../components/SiteHeader';
@@ -40,6 +40,10 @@ export default async function Home({
             <div className="actions">
               <Link className="button primary" href={`/${locale}/projects`}>
                 {t('hero.exploreWork')} <ArrowUpRight size={18}/>
+              </Link>
+              {/* CVs are sent on request: link to the contact page, never a file. */}
+              <Link className="button secondary" href={`/${locale}/contact#cv`}>
+                {t('hero.requestCv')} <FileText size={18} aria-hidden="true"/>
               </Link>
             </div>
             <div className="socials" role="group" aria-label={t('hero.profilesLabel')}>
