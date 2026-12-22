@@ -1,5 +1,8 @@
 // CVs available on request (contact page, #cv).
 //
+// All four documents are listed here; each locale of the site shows only the
+// two documents written in its own language (see cvDocumentsForLocale).
+//
 // The site holds no CV file and no download link: each button only opens a
 // pre-filled e-mail. The PDFs stay in a private folder outside this public
 // repository and are sent by hand once a request has been accepted.
@@ -9,13 +12,18 @@ export const CV_REQUEST_EMAIL = 'azzi.hassane@gmail.com';
 export const cvCategories = ['industry', 'academic'] as const;
 export type CvCategory = (typeof cvCategories)[number];
 
-export type CvLanguage = 'en' | 'fr';
+export const cvLanguages = ['en', 'fr'] as const;
+export type CvLanguage = (typeof cvLanguages)[number];
+
+export function isCvLanguage(value: string): value is CvLanguage {
+  return (cvLanguages as readonly string[]).includes(value);
+}
 
 export type CvDocument = {
   category: CvCategory;
   /** Language of the document. */
   language: CvLanguage;
-  /** Document name, shown as is in both interface languages. */
+  /** Document name, shown on the page of the matching locale. */
   name: string;
   /** Request button, in the language of the document. */
   button: string;
@@ -53,6 +61,17 @@ export const cvDocuments: CvDocument[] = [
     subject: 'CV – Academic / Research – French',
   },
 ];
+
+/**
+ * The documents shown for a site locale: one per category, in the locale's
+ * language, in category order. Unknown locales fall back to English.
+ */
+export function cvDocumentsForLocale(locale: string): CvDocument[] {
+  const language: CvLanguage = isCvLanguage(locale) ? locale : 'en';
+  return cvCategories.flatMap((category) =>
+    cvDocuments.filter((doc) => doc.category === category && doc.language === language),
+  );
+}
 
 /** mailto: link with an encoded subject and body (CRLF line breaks, RFC 6068). */
 export function cvRequestHref(subject: string, body: string): string {

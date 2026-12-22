@@ -282,16 +282,16 @@
     "text": "Open to engineering opportunities and technically challenging projects around optimization, AI and software engineering.",
     "cta": "Send me an email",
     "cv": {
-      "title": "CV (PDF) – Available on request",
+      "title": "CV (PDF) – Access on request",
       "categories": {
         "industry": {
           "title": "Industry / Engineering",
-          "description": "CV for companies, recruiters and engineering teams working on optimization, operations research, machine learning and artificial intelligence.",
+          "description": "CV intended for companies, recruiters and engineering teams working on optimization, operations research, machine learning and artificial intelligence.",
           "mailName": "Industry / Engineering"
         },
         "academic": {
           "title": "Academic / Research",
-          "description": "CV for doctoral applications, universities, research labs and scientific projects in operations research, mathematical optimization and artificial intelligence.",
+          "description": "CV intended for PhD applications, universities, research laboratories and scientific projects in operations research, mathematical optimization and artificial intelligence.",
           "mailName": "Academic / Research"
         }
       },
