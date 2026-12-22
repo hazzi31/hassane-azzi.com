@@ -165,12 +165,8 @@ h2, .section-title { font-size: clamp(2.8rem, 5vw, 5.8rem); line-height: .92; le
 .cv-request-group { padding: 20px 0 8px; border-bottom: 1px solid rgba(244, 241, 232, .12); }
 .contact-card .cv-request-group h3 { color: #f4f1e8; font-size: 1rem; font-weight: 700; letter-spacing: 0; margin: 0 0 6px; }
 .contact-card p.cv-request-desc { font-size: .8rem; line-height: 1.55; margin: 0 0 6px; }
-.cv-doc-list { list-style: none; margin: 0; padding: 0; }
-.cv-doc { display: flex; align-items: center; justify-content: space-between; gap: 10px 18px; flex-wrap: wrap; padding: 12px 0; }
-.cv-doc + .cv-doc { border-top: 1px solid rgba(244, 241, 232, .08); }
-.contact-card p.cv-doc-text { margin: 0; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.cv-doc-lang { color: #88877f; font-size: .64rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-.cv-doc-name { color: #f4f1e8; font-size: .84rem; font-weight: 600; }
+.cv-doc { display: flex; align-items: center; justify-content: space-between; gap: 10px 18px; flex-wrap: wrap; padding: 10px 0 6px; }
+.contact-card p.cv-doc-name { color: #f4f1e8; font-size: .84rem; font-weight: 600; margin: 0; min-width: 0; }
 .cv-request-button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 9px 15px; border: 1px solid rgba(244, 241, 232, .38); border-radius: 999px; color: #f4f1e8; font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; transition: border-color .2s, color .2s; }
 .cv-request-button:hover { border-color: var(--accent); color: var(--accent); }
 .cv-request-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
