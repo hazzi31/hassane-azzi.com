@@ -27,7 +27,7 @@ export type CvDocument = {
   name: string;
   /** Request button, in the language of the document. */
   button: string;
-  /** E-mail subject (English for all four documents). */
+  /** E-mail subject, in the language of the document. */
   subject: string;
 };
 
@@ -37,28 +37,28 @@ export const cvDocuments: CvDocument[] = [
     language: 'en',
     name: 'CV – Industry / Engineering – English',
     button: 'Request access',
-    subject: 'CV – Industry / Engineering – English',
+    subject: 'CV Request – Industry / Engineering',
   },
   {
     category: 'industry',
     language: 'fr',
     name: 'CV – Industrie / Ingénierie – Français',
     button: "Demander l'accès",
-    subject: 'CV – Industry / Engineering – French',
+    subject: 'Demande de CV – Industrie / Ingénierie',
   },
   {
     category: 'academic',
     language: 'en',
     name: 'CV – Academic / Research – English',
     button: 'Request access',
-    subject: 'CV – Academic / Research – English',
+    subject: 'CV Request – Academic / Research',
   },
   {
     category: 'academic',
     language: 'fr',
     name: 'CV – Académique / Recherche – Français',
     button: "Demander l'accès",
-    subject: 'CV – Academic / Research – French',
+    subject: 'Demande de CV – Académique / Recherche',
   },
 ];
 

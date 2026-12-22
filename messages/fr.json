@@ -300,7 +300,7 @@
         "fr": "Français"
       },
       "mail": {
-        "body": "Bonjour,\n\nJe souhaiterais obtenir votre CV.\n\nCatégorie demandée : {category}\nLangue : {language}\nFormat : PDF – Version deux colonnes\n\nJe vous remercie par avance pour votre retour.\n\nCordialement,\n"
+        "body": "Bonjour,\n\nJe souhaiterais obtenir votre CV.\n\nCatégorie demandée : {category}\nLangue : {language}\n\nJe vous remercie par avance pour votre retour.\n\nCordialement,\n"
       },
       "note": "Les CV sont communiqués sur demande afin de préserver la confidentialité des coordonnées personnelles et des références professionnelles."
     },
