@@ -300,7 +300,7 @@
         "fr": "French"
       },
       "mail": {
-        "body": "Hello,\n\nI would like to request access to your CV.\n\nRequested category: {category}\nLanguage: {language}\nFormat: PDF – Two-column version\n\nThank you for your consideration.\n\nBest regards,\n"
+        "body": "Hello,\n\nI would like to request your CV.\n\nRequested category: {category}\nLanguage: {language}\n\nThank you in advance for your response.\n\nBest regards,\n"
       },
       "note": "CVs are shared on request to protect the confidentiality of personal contact details and professional references."
     },
