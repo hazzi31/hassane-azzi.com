@@ -252,7 +252,7 @@
     "metaDescription": "{count} certificats en recherche opérationnelle, optimisation, machine learning, data science, Python, C/C++, Java et génie logiciel, avec recherche et filtres par domaine.",
     "titlePart1": "Certificats & ",
     "titleEmphasis": "formations.",
-    "intro": "{count} certificats et cours, classés par domaine. Les intitulés sont affichés dans leur langue d'origine. Recherchez par intitulé, organisme, plateforme ou compétence, ou filtrez par domaine.",
+    "intro": "{count} certificats et cours, classés par domaine. Intitulés et compétences sont présentés en français ; l'intitulé officiel est rappelé lorsqu'il diffère. Recherchez par intitulé, organisme, plateforme ou compétence, ou filtrez par domaine.",
     "searchLabel": "Rechercher un certificat",
     "searchPlaceholder": "ex. Pyomo, programmation linéaire, EPFL",
     "filterLabel": "Filtrer par domaine",
@@ -267,6 +267,7 @@
     "skillsLabel": "Compétences",
     "moreSkillsAria": "compétences supplémentaires",
     "newTab": "s'ouvre dans un nouvel onglet",
+    "officialTitle": "Intitulé officiel :",
     "backHome": "Retour à l'accueil",
     "links": {
       "certificate": "Voir le certificat",

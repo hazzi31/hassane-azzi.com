@@ -252,7 +252,7 @@
     "metaDescription": "{count} certificates in operations research, optimization, machine learning, data science, Python, C/C++, Java and software engineering, with search and domain filters.",
     "titlePart1": "Certifications & ",
     "titleEmphasis": "courses.",
-    "intro": "{count} certificates and courses, grouped by domain. Titles are shown in their original language. Search by title, organization, platform or skill, or filter by domain.",
+    "intro": "{count} certificates and courses, grouped by domain. Titles and skills are shown in English, with the official title when it differs. Search by title, organization, platform or skill, or filter by domain.",
     "searchLabel": "Search certifications",
     "searchPlaceholder": "e.g. Pyomo, linear programming, EPFL",
     "filterLabel": "Filter by domain",
@@ -267,6 +267,7 @@
     "skillsLabel": "Skills",
     "moreSkillsAria": "more skills",
     "newTab": "opens in a new tab",
+    "officialTitle": "Official title:",
     "backHome": "Back to home page",
     "links": {
       "certificate": "View certificate",

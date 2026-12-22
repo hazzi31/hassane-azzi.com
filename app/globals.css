@@ -352,6 +352,8 @@ footer { max-width: var(--max); margin: auto; padding: 25px 4vw 45px; display: f
 .certs-page h2.certs-category-title { font-size: .7rem; line-height: 1.5; letter-spacing: .16em; }
 .certs-category-title span { font-weight: 400; }
 .cert-card h3 { font-size: .98rem; letter-spacing: -.02em; margin: 0 0 8px; line-height: 1.35; }
+.cert-official { font-size: .68rem; line-height: 1.45; color: var(--muted); margin: -4px 0 10px; }
+.cert-official span { font-style: italic; }
 .cert-date { font-size: .72rem; color: var(--muted); margin: -8px 0 14px; }
 .cert-domains, .cert-skills ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
 .cert-domains { margin-bottom: 12px; }
