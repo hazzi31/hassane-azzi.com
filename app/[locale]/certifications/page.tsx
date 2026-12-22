@@ -7,6 +7,7 @@ import {
   type CertDomain,
   type Certification,
 } from '../../../data/certifications';
+import {skillLabel} from '../../../data/certificationSkills';
 import {languageAlternates, localizedUrl} from '../../../i18n/seo';
 import SiteHeader from '../../../components/SiteHeader';
 import SiteFooter from '../../../components/SiteFooter';
@@ -99,11 +100,14 @@ export default async function CertificationsPage({
     certDomains.map((d) => [d, t(`certDomains.${d}`)]),
   ) as Record<CertDomain, string>;
 
-  // Display-only view passed to the client component.
+  // Display-only view passed to the client component, in the site language.
+  // The official title is added when it differs from the displayed one.
+  const lang = locale === 'fr' ? 'fr' : 'en';
   const certs: CertView[] = certifications.map((c) => ({
     id: c.id,
-    title: c.title,
-    titleLang: c.titleLang,
+    title: c.titles[lang],
+    officialTitle: c.titles[lang] === c.title ? undefined : c.title,
+    officialTitleLang: c.titleLang,
     issuer: c.issuer,
     platform: c.platform,
     domains: c.domains,
@@ -111,8 +115,7 @@ export default async function CertificationsPage({
     linkLabel: linkLabels[c.linkKind],
     dateLabel: c.date ? (c.dateEnd ? formatPeriod(locale, c.date, c.dateEnd) : formatDate(locale, c.date)) : undefined,
     dateTime: c.date ? (c.dateEnd ? `${c.date}/${c.dateEnd}` : c.date) : undefined,
-    skills: c.skills,
-    skillsLang: c.skillsLang ?? c.titleLang,
+    skills: c.skills.map((s) => skillLabel(s, lang)),
   }));
 
   const labels: ExplorerLabels = {
@@ -130,6 +133,7 @@ export default async function CertificationsPage({
     skillsLabel: t('certsPage.skillsLabel'),
     moreSkillsAria: t('certsPage.moreSkillsAria'),
     newTab: t('certsPage.newTab'),
+    officialTitle: t('certsPage.officialTitle'),
   };
 
   return (

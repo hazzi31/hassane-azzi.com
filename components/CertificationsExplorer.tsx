@@ -4,12 +4,15 @@ import {useEffect, useMemo, useState} from 'react';
 import {ArrowUpRight} from 'lucide-react';
 // Type-only import: the data module (with its internal review notes) is never
 // bundled for the browser. The server passes display-ready items instead.
-import type {CertDomain} from '../data/certifications';
+import type {CertDomain, CertLang} from '../data/certifications';
 
+/** One certificate, with its title and skills in the site language. */
 export type CertView = {
   id: string;
   title: string;
-  titleLang: 'en' | 'fr';
+  /** Official title, when it differs from `title`. */
+  officialTitle?: string;
+  officialTitleLang: CertLang;
   issuer?: string;
   platform?: string;
   domains: CertDomain[];
@@ -18,7 +21,6 @@ export type CertView = {
   dateLabel?: string;
   dateTime?: string;
   skills: string[];
-  skillsLang: 'en' | 'fr';
 };
 
 export type ExplorerLabels = {
@@ -36,6 +38,7 @@ export type ExplorerLabels = {
   skillsLabel: string;
   moreSkillsAria: string;
   newTab: string;
+  officialTitle: string;
 };
 
 const VISIBLE_SKILLS = 5;
@@ -92,7 +95,9 @@ export default function CertificationsExplorer({
     () =>
       certs.map((c) => ({
         cert: c,
-        haystack: normalize([c.title, c.issuer ?? '', c.platform ?? '', ...c.skills].join(' ')),
+        haystack: normalize(
+          [c.title, c.officialTitle ?? '', c.issuer ?? '', c.platform ?? '', ...c.skills].join(' '),
+        ),
       })),
     [certs],
   );
@@ -213,14 +218,19 @@ function CertCard({
   labels: ExplorerLabels;
   domainLabels: Record<CertDomain, string>;
 }) {
-  const lang = cert.titleLang !== locale ? cert.titleLang : undefined;
-  const skillsLang = cert.skillsLang !== locale ? cert.skillsLang : undefined;
+  const officialLang = cert.officialTitleLang !== locale ? cert.officialTitleLang : undefined;
   const visible = cert.skills.slice(0, VISIBLE_SKILLS);
   const hidden = cert.skills.slice(VISIBLE_SKILLS);
 
   return (
     <li className="cert-card">
-      <h3 lang={lang}>{cert.title}</h3>
+      <h3>{cert.title}</h3>
+
+      {cert.officialTitle && (
+        <p className="cert-official">
+          {labels.officialTitle} <span lang={officialLang}>{cert.officialTitle}</span>
+        </p>
+      )}
 
       {(cert.issuer || cert.platform) && (
         <p className="cert-org">
@@ -243,7 +253,7 @@ function CertCard({
       </ul>
 
       {cert.skills.length > 0 && (
-        <div className="cert-skills" lang={skillsLang}>
+        <div className="cert-skills">
           <ul aria-label={labels.skillsLabel}>
             {visible.map((s) => (
               <li key={s}>{s}</li>
