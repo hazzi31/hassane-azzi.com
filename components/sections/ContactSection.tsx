@@ -1,6 +1,7 @@
 import {getTranslations} from 'next-intl/server';
 import {Mail, MapPin, Languages} from 'lucide-react';
 import {SectionTitle} from './SectionHeading';
+import CvRequests from '../CvRequests';
 
 export default async function ContactSection() {
   const t = await getTranslations();
@@ -17,6 +18,7 @@ export default async function ContactSection() {
           <a className="button primary" href="mailto:azzi.hassane@gmail.com">
             {t('contact.cta')} <Mail size={17}/>
           </a>
+          <CvRequests/>
           <div className="contact-meta">
             <span><MapPin size={16}/> {t('contact.location')}</span>
             <span><Languages size={16}/> {t('contact.languages')}</span>

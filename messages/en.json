@@ -18,6 +18,7 @@
     "titleEmphasis": "better decisions.",
     "description": "I'm Hassane AZZI, an engineer specialized in mathematical optimization, machine learning and software engineering. I design intelligent decision-support solutions for demanding industrial systems.",
     "exploreWork": "Explore my work",
+    "requestCv": "Request my CV",
     "scrollNote": "Scroll to explore",
     "profilesLabel": "Professional and scientific profiles"
   },
@@ -280,6 +281,29 @@
     "titleEmphasis": "interesting.",
     "text": "Open to engineering opportunities and technically challenging projects around optimization, AI and software engineering.",
     "cta": "Send me an email",
+    "cv": {
+      "title": "CV (PDF) – Available on request",
+      "categories": {
+        "industry": {
+          "title": "Industry / Engineering",
+          "description": "CV for companies, recruiters and engineering teams working on optimization, operations research, machine learning and artificial intelligence.",
+          "mailName": "Industry / Engineering"
+        },
+        "academic": {
+          "title": "Academic / Research",
+          "description": "CV for doctoral applications, universities, research labs and scientific projects in operations research, mathematical optimization and artificial intelligence.",
+          "mailName": "Academic / Research"
+        }
+      },
+      "languages": {
+        "en": "English",
+        "fr": "French"
+      },
+      "mail": {
+        "body": "Hello,\n\nI would like to request access to your CV.\n\nRequested category: {category}\nLanguage: {language}\nFormat: PDF – Two-column version\n\nThank you for your consideration.\n\nBest regards,\n"
+      },
+      "note": "CVs are shared on request to protect the confidentiality of personal contact details and professional references."
+    },
     "location": "Toulouse · France",
     "languages": "FR · EN · DE"
   },
